@@ -51,9 +51,13 @@ All sections of the output should end in `OK`. If the `knitr` section fails, ins
 
 ## Get your own copy
 
+::: {.callout-note}
+Throughout this page, replace `USER` with your GitHub username and `REPO` with your repository's name. For example, this template lives at `github.com/ggcostoya/paper_quarto_website_template` and is published at <https://ggcostoya.github.io/paper_quarto_website_template/>.
+:::
+
 ### Create a repository from the template
 
-1. On the template's GitHub page, click **Use this template → Create a new repository**.
+1. On the [template's GitHub page](https://github.com/ggcostoya/paper_quarto_website_template), click **Use this template → Create a new repository**.
 2. Choose an owner and a name. The name becomes part of the website address: `https://USER.github.io/REPO/`. Short, hyphenated names work well (e.g., `green-anole-litter`).
 3. Choose **Public**. GitHub Pages is free for public repositories.
 4. Click **Create repository**.
@@ -61,7 +65,7 @@ All sections of the output should end in `OK`. If the `knitr` section fails, ins
 With the GitHub CLI, the same in one line:
 
 ```bash
-gh repo create my-paper --template USER/paper-quarto-website-template --public --clone
+gh repo create my-paper --template ggcostoya/paper_quarto_website_template --public --clone
 ```
 
 ### Clone it to your computer
@@ -635,6 +639,13 @@ There is no step that installs R. With `freeze: auto` and `_freeze/` committed, 
 
 Do this once per new repository:
 
+0. **Tell git who you are** (once per computer). Quarto signs the commit it makes on `gh-pages` with these, and stops with *git user.name and/or user.email is not configured* if they are missing. Use the email of your GitHub account:
+
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   ```
+
 1. **Render and commit everything:**
 
    ```bash
@@ -650,7 +661,7 @@ Do this once per new repository:
    quarto publish gh-pages
    ```
 
-   Answer `Y` to the prompt. This creates the `gh-pages` branch and a `_publish.yml` file. Commit `_publish.yml`:
+   Answer `Y` to the prompt. This renders the site, creates the `gh-pages` branch, pushes the HTML to it, and opens the site in your browser. Depending on your Quarto version, it may also create a `_publish.yml` file. If it does, commit and push it:
 
    ```bash
    git add _publish.yml
@@ -658,11 +669,16 @@ Do this once per new repository:
    git push
    ```
 
+   ::: {.callout-warning}
+   ## The first workflow run is red, and that's expected
+   The push in step 1 already started the workflow, before `gh-pages` existed. That run fails with *the remote origin does not have a branch named "gh-pages"*. Once step 2 is done, start a new run (step 5). You can ignore the old red one.
+   :::
+
 3. **Point GitHub Pages at the branch.** On GitHub, open **Settings → Pages**. Under *Build and deployment*, set *Source* to **Deploy from a branch**, then set *Branch* to **`gh-pages`** and the folder to **`/ (root)`**, and click **Save**.
 
 4. **Check workflow permissions.** Under **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions**. The `permissions:` block in the workflow usually covers this, but some organisations restrict it.
 
-5. **Watch it run.** Open the **Actions** tab. The *Quarto Publish* workflow should turn green in about a minute, and the site will be live at `https://USER.github.io/REPO/`.
+5. **Run the workflow.** Open the **Actions** tab, click **Quarto Publish** in the sidebar, then **Run workflow → main → Run workflow**. Use this button rather than *Re-run jobs* on the old red run. The run should turn green in about a minute, and the site will be live at `https://USER.github.io/REPO/`. From now on, every push to `main` starts a run automatically.
 
 6. **Add the link to the repository page.** On the repository's main page, click the ⚙ next to *About* and tick **Use your GitHub Pages website**.
 
@@ -688,7 +704,8 @@ git push
 |---|---|
 | `R installation not found` / `there is no package called ...` | A changed `.qmd` was pushed without its `_freeze/`. Run `quarto render` locally, commit `_freeze/`, and push. |
 | `Permission ... denied to github-actions[bot]` (403) | Set workflow permissions to *Read and write* (step 4 above). |
-| `gh-pages branch not found` | Run `quarto publish gh-pages` locally once (step 2 above). |
+| `the remote origin does not have a branch named "gh-pages"` | Run `quarto publish gh-pages` locally once (step 2 above), then start a new run with **Run workflow**. |
+| Locally: `git user.name and/or user.email is not configured` | Set them with `git config --global` (step 0 above). |
 | The site shows a 404 | Wait a few minutes after the first deploy; check **Settings → Pages** points at `gh-pages`. |
 | The site has no styling / broken links | Check `site-url` in `_quarto.yml` matches the Pages URL. |
 

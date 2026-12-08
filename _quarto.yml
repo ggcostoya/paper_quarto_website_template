@@ -6,7 +6,7 @@
 
 project:
   type: website
-  title: "paper-quarto-website-template"   # TODO: your repository name
+  title: "paper_quarto_website_template"   # TODO: your repository name
   # Which files become pages. "!folder/" excludes a folder: sandbox/ holds
   # scratch notebooks that should never be published.
   render:
@@ -26,8 +26,8 @@ execute:
   message: false
 
 website:
-  # TODO: replace with your GitHub Pages URL
-  site-url: "https://USER.github.io/REPO/"
+  # TODO: your GitHub Pages URL (https://USERNAME.github.io/REPOSITORY/)
+  site-url: "https://ggcostoya.github.io/paper_quarto_website_template/"
   # Banner with the paper title, pinned above the navbar
   announcement:
     dismissable: false
@@ -50,7 +50,7 @@ website:
         text: Tutorial      # TODO: remove once you have adapted the template
     right:
       - icon: github
-        href: https://github.com/USER/REPO   # TODO
+        href: https://github.com/ggcostoya/paper_quarto_website_template   # TODO: your repository
         aria-label: GitHub
 
 format:
