@@ -1,0 +1,54 @@
+/*-- scss:defaults --*/
+
+// =============================================================================
+// theme.scss: Bootstrap variables, applied on top of the Bootswatch theme
+// (cosmo) named in _quarto.yml. Use this file for "global" design decisions:
+// colors, fonts, sizes. Component-level rules live in styles.css.
+//
+// To re-brand the site, change $primary/$link-color here AND the --site-*
+// variables at the top of styles.css (and accent_color in R/plot-theme.R).
+// =============================================================================
+
+// Ink and paper
+$body-bg:        #ffffff;
+$body-color:     #2b2f33;
+$headings-color: #1c2a33;
+$text-muted:     #66717a;
+
+// Accent: a neutral teal
+$primary:   #1f6f78;
+$secondary: #66717a;
+$success:   #2e7d55;
+$info:      #1f6f78;
+$warning:   #b5893a;
+$danger:    #c4372b;
+
+$link-color:            #1f6f78;
+$link-decoration:       none;
+$link-hover-decoration: underline;
+
+// Type: Assistant (loaded in styles.css) for everything; swap here
+$font-family-sans-serif: "Assistant", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-base:       $font-family-sans-serif;
+$headings-font-family:   $font-family-sans-serif;
+$font-family-monospace:  "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+$font-size-root:       17px;
+$line-height-base:     1.6;
+$headings-font-weight: 700;
+$headings-line-height: 1.2;
+
+$border-color:  rgba(28, 42, 51, 0.12);
+$border-radius: 6px;
+
+$navbar-bg: rgba(255, 255, 255, 0.85);
+$navbar-fg: #1c2a33;
+$navbar-hl: #1f6f78;
+
+$code-color:    #a63d1f;
+$code-block-bg: #f4f6f7;
+
+$toc-color: #66717a;
+
+/*-- scss:rules --*/
+// Rules written in SCSS can go here; this template keeps them in styles.css.

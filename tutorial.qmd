@@ -1,0 +1,788 @@
+---
+title: "Tutorial: building a paper website with Quarto"
+subtitle: "From cloning this template to a live, automatically published site"
+toc-depth: 3
+number-sections: true
+engine: markdown   # this page runs no code: chunks below are shown, not executed
+---
+
+## What this template is
+
+This template turns the **supplementary code of a paper** into a website. Instead of a folder of loose scripts, readers get a site where each analysis is a readable page: prose explains each step, the code is folded beneath it, and the figures and tables of the manuscript appear as the code produces them.
+
+The design follows four conventions:
+
+1. **One vignette per Results section.** Each analysis page (a "vignette") maps onto one section of the Results and says which figures and tables of the manuscript it reproduces (e.g., "Fig. 2, S3; Table S1").
+2. **A "Start Here" hub.** The landing page (`index.qmd`) summarises the study, links to each vignette with a card, and describes every dataset in the repository.
+3. **Small data in, large data out.** Processed datasets live in `data/` as `.rds` files and are committed. Raw data (large rasters, private files) live in `raw_data/`, which is gitignored, and the scripts that process them live in `scripts/`.
+4. **Slow steps are saved, not re-run.** Chunks that take hours or need raw data are set to `eval: false`. They save their output to `data/`, and the next chunk reads it back, so every figure can be rebuilt from the repository alone.
+
+The site is published automatically: every time you push to GitHub, a GitHub Action rebuilds it and publishes it to GitHub Pages.
+
+::: {.callout-note}
+This page is part of the template. Once you have adapted the template for your paper, remove it from the navbar in `_quarto.yml` (or delete `tutorial.qmd`).
+:::
+
+## Prerequisites
+
+Install the following once on your computer:
+
+| Tool | What for | Get it |
+|---|---|---|
+| **Quarto** (≥ 1.5) | Renders `.qmd` files into the website | <https://quarto.org/docs/get-started/> |
+| **R** (≥ 4.1) | Runs the code in the vignettes | <https://cran.r-project.org/> |
+| **An editor** | RStudio, Positron, or VS Code with the Quarto extension | <https://posit.co/download/rstudio-desktop/> |
+| **Git** | Version control | <https://git-scm.com/downloads> |
+| **A GitHub account** | Hosting the code and the website | <https://github.com/> |
+
+The example vignette uses these R packages:
+
+```r
+install.packages(c("tidyverse", "kableExtra", "knitr", "rmarkdown"))
+```
+
+Check that Quarto can find R and its packages:
+
+```bash
+quarto check
+```
+
+All sections of the output should end in `OK`. If the `knitr` section fails, install `rmarkdown` and `knitr` in R.
+
+## Get your own copy
+
+### Create a repository from the template
+
+1. On the template's GitHub page, click **Use this template → Create a new repository**.
+2. Choose an owner and a name. The name becomes part of the website address: `https://USER.github.io/REPO/`. Short, hyphenated names work well (e.g., `green-anole-litter`).
+3. Choose **Public**. GitHub Pages is free for public repositories.
+4. Click **Create repository**.
+
+With the GitHub CLI, the same in one line:
+
+```bash
+gh repo create my-paper --template USER/paper-quarto-website-template --public --clone
+```
+
+### Clone it to your computer
+
+On your new repository's page, click **Code** and copy the URL. Then, in a terminal:
+
+```bash
+# SSH (recommended once you have added an SSH key to GitHub)
+git clone git@github.com:USER/REPO.git
+
+# or HTTPS (asks for a personal access token instead of a password)
+git clone https://github.com/USER/REPO.git
+
+cd REPO
+```
+
+Open the folder in your editor. In RStudio, use **File → New Project → Existing Directory**. In Positron or VS Code, use **File → Open Folder**.
+
+### Replace the placeholders
+
+Search the project for `TODO` and `[` to find everything you need to change:
+
+- [ ] `_quarto.yml`: `project.title`, `site-url`, `announcement.content`, `page-footer`, and the GitHub `href`
+- [ ] `index.qmd`: title, overview, cards, datasets panel
+- [ ] `README.md`: paper title, site link, contact
+- [ ] `styles.css`, `theme.scss`, `R/plot-theme.R`: your colors (see [Styling and customization](#styling-and-customization))
+- [ ] Replace `example-analysis.qmd` with your first vignette
+
+## Project structure
+
+```
+REPO/
+├── _quarto.yml              # project-wide settings: navbar, theme, defaults
+├── index.qmd                # "Start Here" page (becomes index.html)
+├── example-analysis.qmd     # one vignette per Results section
+├── tutorial.qmd             # this page
+├── theme.scss               # Bootstrap variables: colors, fonts, sizes
+├── styles.css               # component styles: banner, navbar, cards, ...
+├── R/
+│   └── plot-theme.R         # ggplot theme + colors matching the site
+├── scripts/
+│   └── process-example-data.R   # raw_data/ → data/
+├── data/                    # processed .rds files read by the vignettes
+├── images/                  # photos and static figures
+├── _freeze/                 # stored results of executed code (committed!)
+├── .github/workflows/
+│   └── publish.yml          # GitHub Action that publishes the site
+├── raw_data/                # large/private inputs (gitignored)
+├── sandbox/                 # scratch notebooks (gitignored, not rendered)
+├── _notes/                  # personal notes (gitignored)
+└── _site/                   # rendered website (gitignored, rebuilt by CI)
+```
+
+What gets committed, and why:
+
+| Path | Committed? | Why |
+|---|---|---|
+| `*.qmd`, `_quarto.yml`, `*.css`, `*.scss`, `R/`, `scripts/` | Yes | The source of the website |
+| `data/` | Yes | Readers need it to reproduce figures. Keep files small. |
+| `_freeze/` | **Yes** | Stores code results so GitHub Actions does not need R |
+| `_site/` | No | Rebuilt by GitHub Actions on every push |
+| `raw_data/` | No | Too large, or not yours to redistribute. Archive it on Zenodo, OSF or Dryad. |
+| `sandbox/`, `_notes/` | No | Work in progress |
+| `.quarto/` | No | Quarto's internal cache |
+
+::: {.callout-tip}
+Files and folders whose name starts with `_` or `.` are never turned into pages. That is why notes go in `_notes/` and why `_quarto.yml` is a configuration file and not a page.
+:::
+
+## The `_quarto.yml` file
+
+`_quarto.yml` sits at the root of the project and makes the folder a Quarto **project**. Every `.qmd` inherits its settings, and each page can override them in its own front matter. The sections below follow the file from top to bottom.
+
+### `project`
+
+```yaml
+project:
+  type: website
+  title: "my-paper"
+  render:
+    - "*.qmd"
+    - "!sandbox/"
+```
+
+- `type: website` adds a shared navbar, search, cross-page links and a sitemap.
+- `render` lists what becomes a page. `"*.qmd"` renders every `.qmd` at the root and below, and `"!sandbox/"` excludes a folder. Add more exclusions for sub-projects that have their own `_quarto.yml` (e.g., `"!supplement/"`, `"!presentations/"`).
+- `output-dir` (commented out) sets where the HTML goes. The default is `_site/`. See [Alternative: commit the `docs/` folder](#alternative-commit-the-docs-folder).
+
+### `execute`
+
+```yaml
+execute:
+  freeze: auto
+  warning: false
+  message: false
+```
+
+- `freeze: auto` re-runs a page's code **only when that page's `.qmd` changes**. Results are stored in `_freeze/`. This makes local renders fast and lets GitHub Actions publish without R (see [How freeze works](#how-freeze-works)).
+- `warning: false` and `message: false` hide package startup messages and warnings in every chunk.
+
+### `website`
+
+```yaml
+website:
+  site-url: "https://USER.github.io/REPO/"
+  announcement:
+    dismissable: false
+    position: above-navbar
+    content: "**Title of the paper**"
+  page-footer:
+    left: "Short title · Supplementary code and data"
+  navbar:
+    title: false
+    left:
+      - href: index.qmd
+        text: Start Here
+      - href: example-analysis.qmd
+        text: Example Analysis
+    right:
+      - icon: github
+        href: https://github.com/USER/REPO
+        aria-label: GitHub
+```
+
+- `announcement` is the coloured banner above the navbar that shows the paper title on every page. Its colours are set in `styles.css` under *Title banner*.
+- `navbar.title: false` hides the site title in the navbar, since the banner already shows it.
+- `left` holds the page links, in order. `href` points to the `.qmd`, never to the `.html`. `text` can contain HTML, e.g. `"Living below CT<sub>min</sub>"`.
+- `right` holds icons. `icon` takes any [Bootstrap icon](https://icons.getbootstrap.com/) name (`github`, `twitter`, `envelope`, `file-pdf`, …). Always add an `aria-label` for screen readers.
+
+**Adding a page** takes two steps: create `my-step.qmd`, then add it to `navbar.left`:
+
+```yaml
+      - href: my-step.qmd
+        text: "Step 2 short name"
+```
+
+**With many vignettes**, group them in a dropdown menu:
+
+```yaml
+    left:
+      - href: index.qmd
+        text: Start Here
+      - text: Analyses
+        menu:
+          - href: step-1.qmd
+            text: "1 · Field surveys"
+          - href: step-2.qmd
+            text: "2 · Biophysical models"
+```
+
+Or replace the navbar links with a sidebar:
+
+```yaml
+website:
+  sidebar:
+    style: docked
+    contents:
+      - index.qmd
+      - section: "Analyses"
+        contents:
+          - step-1.qmd
+          - step-2.qmd
+```
+
+### `format`
+
+```yaml
+format:
+  html:
+    theme:
+      - cosmo
+      - theme.scss
+    css: styles.css
+    toc: true
+    lightbox: true
+    smooth-scroll: true
+    fig-cap-location: bottom
+```
+
+- `theme` is a list applied in order: first a [Bootswatch theme](https://quarto.org/docs/output-formats/html-themes.html) (`cosmo`), then your Bootstrap variables (`theme.scss`).
+- `css` is applied last and holds the component rules.
+- `toc: true` adds the "On this page" table of contents on the right, built from `##` and `###` headings.
+- `lightbox: true` lets readers click a figure to enlarge it.
+
+### `knitr`
+
+```yaml
+knitr:
+  opts_chunk:
+    dev: png
+    dpi: 350
+    fig.width: 6
+    fig.height: 4
+    fig.align: center
+    out.width: "70%"
+```
+
+These are default options for every R chunk. All figures share **one scale**: a 6-inch-wide figure fills 70% of the text column, so an 8.5-inch figure at `out.width: 100%` has text of exactly the same size. Keep `fig.width` / `out.width` in that ratio when you override them, and axis labels will look identical across the site.
+
+## Writing a `.qmd` vignette
+
+A `.qmd` file has three ingredients: **YAML front matter**, **Markdown text**, and **code chunks**.
+
+### Front matter
+
+Each page starts with a YAML block between `---` lines. Options here override `_quarto.yml` for this page only:
+
+```yaml
+---
+title: "Green anoles retreat to the leaf litter to avoid extreme cold"
+format:
+  html:
+    code-fold: true          # code collapsed under a "Show code" pill
+    code-tools: true         # adds a </> Code menu to show/hide all code
+    code-summary: "Show code"
+---
+```
+
+Other useful page options: `toc: false` (as on the Start Here page), `number-sections: true` (as on this page), `subtitle:`, and `bibliography: refs.bib`.
+
+### Markdown basics
+
+````markdown
+## Section heading          <- appears in the table of contents
+### Subsection
+
+Plain text, *italic*, **bold**, `inline code`.
+
+Subscripts and superscripts: CT~min~, m^2^ (or CT<sub>min</sub> in HTML).
+
+- Bullet list
+1. Numbered list
+
+[Link to another page](example-analysis.qmd)
+[Link to a section](example-analysis.qmd#data)
+[External link](https://quarto.org)
+
+![Caption of a static image](images/photo.jpg){fig-align="center" width="60%"}
+
+Inline math $A = \pi r^2$ and display math:
+
+$$
+T_b = T_a + \frac{Q_{abs} - \epsilon \sigma T^4}{h}
+$$
+
+A footnote.^[The footnote text.]
+````
+
+Use `##` for the main sections of a vignette: the page title is the only level-1 heading. Leave a blank line before and after headings, lists and fenced divs.
+
+### Code chunks
+
+````markdown
+```{r}
+#| label: plot-survey-data
+#| code-summary: "Process survey data and plot it through time"
+#| fig-width: 8
+#| fig-height: 7
+#| out-width: 66%
+
+survey <- readRDS("data/survey.rds")
+ggplot(survey, aes(date, count)) + geom_point()
+```
+````
+
+Options go at the top of the chunk in `#|` comments. The ones used most in these projects:
+
+| Option | Effect |
+|---|---|
+| `label` | Unique name. Required for cross-references (`fig-…`, `tbl-…`) and useful for debugging. |
+| `code-summary` | Text on the fold pill. Describe what the chunk does. |
+| `eval: false` | Show the code but do not run it (slow steps, raw data). |
+| `echo: false` | Run the code but hide it. |
+| `include: false` | Run the code but show neither code nor output. |
+| `fig-cap`, `fig-width`, `fig-height`, `out-width`, `fig-align` | Figure caption and size |
+| `tbl-cap` | Table caption |
+
+### The setup chunk
+
+Every vignette starts with one chunk that loads packages, sources shared helpers and sets options:
+
+````markdown
+```{r}
+#| label: r-setup
+#| code-summary: "R setup"
+
+# packages
+library(tidyverse)
+library(kableExtra)
+
+# scripts
+source("R/plot-theme.R")
+set_plot_theme()
+
+# options
+options(
+  dplyr.summarise.inform = FALSE,
+  knitr.table.html.attr = "quarto-disable-processing=true"
+)
+```
+````
+
+Code runs with the **project root** as the working directory, so paths are always written from the root: `readRDS("data/x.rds")`, `source("R/helpers.R")`.
+
+### Slow steps: `eval: false` + save + read back
+
+````markdown
+```{r}
+#| label: run-simulations
+#| code-summary: "Run simulations (not evaluated; output saved to data/)"
+#| eval: false
+sims <- run_simulations(n = 1e6)          # takes 6 hours
+saveRDS(sims, "data/simulations.rds")
+```
+
+```{r}
+#| label: load-simulations
+#| code-summary: "Load simulation results"
+sims <- readRDS("data/simulations.rds")
+```
+````
+
+Readers see exactly what was run, and the page renders in seconds. To update the results, run the first chunk interactively in your editor and re-render.
+
+### Inline R
+
+To put a computed value in the text, write `` `{r} expression` `` inline, as in "We conducted `` `{r} nrow(surveys)` `` surveys". The number then updates when the data change. Keep inline expressions short: compute anything complex in a chunk first.
+
+### Figures and cross-references
+
+Give a figure chunk a label starting with `fig-` and a caption, then refer to it with `@`:
+
+````markdown
+```{r}
+#| label: fig-petal-area
+#| fig-cap: "**Petal area differs among species.** Points are individual flowers."
+ggplot(...)
+```
+
+Petal area increases from *setosa* to *virginica* (@fig-petal-area).
+````
+
+Quarto numbers figures automatically ("Figure 1") and turns `@fig-petal-area` into a link. Tables work the same way with `tbl-` and `tbl-cap`. Cross-references only work **within a page**. Refer to the manuscript's own numbering in prose, e.g. "(Fig. S6 in the manuscript)".
+
+### Tables
+
+```r
+results |>
+  kable(digits = 2) |>
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE)
+```
+
+The setup chunk's `knitr.table.html.attr = "quarto-disable-processing=true"` stops Quarto from restyling `kableExtra` tables, so they look the way `kable_styling()` makes them.
+
+### Layout tools
+
+Each of these is a **fenced div**: `:::` plus one or more classes. The rendered versions are shown in [Live demo](#live-demo).
+
+````markdown
+::: {.callout-note}
+## Optional title
+Callouts: note, tip, warning, important, caution. Add collapse="true" to fold.
+:::
+
+::: {.panel-tabset}
+## Canopy
+Content of the first tab.
+## Leaf litter
+Content of the second tab.
+:::
+
+:::: {.columns}
+::: {.column width="49%"}
+Left column
+:::
+::: {.column width="49%"}
+Right column
+:::
+::::
+````
+
+For anything Markdown cannot express (e.g., the photo carousel in the green anole project), include raw HTML:
+
+````markdown
+```{=html}
+<div class="carousel slide" data-bs-ride="carousel"> ... </div>
+```
+````
+
+### Classes connect Markdown to CSS
+
+Fenced divs (`::: {.name}`) and spans (`[text]{.name}`) add a CSS class to the HTML, and `styles.css` styles that class. This is how the Start Here page builds its cards:
+
+```markdown
+::: {.vignette-cards}
+
+::: {.vignette-card}
+[Step 1]{.vignette-step}
+[[Title of the vignette](step-1.qmd)]{.vignette-title}
+[What it does and which figures it reproduces (Fig. 2; Table S1).]{.vignette-desc}
+:::
+
+:::
+```
+
+The same idea gives coloured inline labels that match the figures: `[setosa]{.chip .group-a}` renders as [setosa]{.chip .group-a}.
+
+## Styling and customization
+
+### Three layers
+
+The site's look comes from three layers, each applied on top of the previous one:
+
+| Layer | File | Use it for |
+|---|---|---|
+| 1. Bootswatch theme | `theme: cosmo` in `_quarto.yml` | The starting point. Try `flatly`, `litera`, `lumen`, `minty`, `sandstone`, `simplex`, `zephyr`. |
+| 2. Bootstrap variables | `theme.scss` | Global decisions: colors, fonts, font size, line height, borders |
+| 3. CSS rules | `styles.css` | Specific components: banner, navbar, headings, code pills, cards, tables |
+
+Change the lowest layer that does the job. A colour or font change belongs in `theme.scss`. A change to how one element looks belongs in `styles.css`.
+
+### Re-brand in five minutes
+
+1. **`styles.css`:** edit the palette at the top. Every component reads these variables:
+
+   ```css
+   :root {
+     --site-accent: #1f6f78;   /* links, active states, pills */
+     --site-deep:   #1c2a33;   /* headings, banner start      */
+     --site-light:  #6fb3b8;   /* gradient end                */
+     --site-tint:   #f3f8f8;   /* panel backgrounds           */
+     --site-border: rgba(31, 111, 120, 0.16);
+     --site-muted:  #66717a;
+   }
+   ```
+
+2. **`theme.scss`:** set `$primary`, `$link-color` and `$navbar-hl` to the same accent.
+3. **`R/plot-theme.R`:** set `accent_color` (used for facet strips) and `group_colors`.
+4. **Fonts:** change the Google Fonts `@import` on the first line of `styles.css` (it must stay first), then the font names in `--site-font` and `$font-family-*`. Browse fonts at <https://fonts.google.com>.
+5. Run `quarto preview` and check every page.
+
+::: {.callout-tip}
+Pick colours from your study system, as in the earlier projects (the green of a green anole, canopy-to-desert gradients). Check contrast between text and background at <https://webaim.org/resources/contrastchecker/>.
+:::
+
+### What each section of `styles.css` does
+
+| Section | Styles | To remove |
+|---|---|---|
+| Typography | Fonts, page title gradient rule, `##` hairline | Delete the `h1.title::after` / `h2::after` blocks |
+| Title banner | Gradient `announcement` bar | Delete `announcement` from `_quarto.yml` |
+| Navbar | Blurred background, centred links, gradient underline on current page | Delete the section |
+| Table of contents | Small-caps title, accent on active entry | Delete the section |
+| Links in the text | Soft underline | Delete the section |
+| Code | Rounded blocks, pill-shaped fold toggles | Delete the section |
+| Figures / Tables | Caption style, scrolling wide tables, table header rule | Delete the section |
+| Inline color chips | `[text]{.chip .group-a}` | Delete the section |
+| Landing page | `.hero-img`, `.vignette-cards`, `.data-panel` | Delete the section (and the divs in `index.qmd`) |
+
+### Finding the selector to change
+
+To restyle something not listed above:
+
+1. Run `quarto preview` and open the page in your browser.
+2. Right-click the element → **Inspect**.
+3. The developer tools show its classes and the CSS rules that apply. Edit values live in the *Styles* panel until it looks right.
+4. Copy the selector and the new values into `styles.css`.
+
+### Other customizations
+
+```yaml
+website:
+  favicon: images/favicon.png         # icon in the browser tab
+  navbar:
+    logo: images/logo.png             # logo at the left of the navbar
+  page-footer:
+    center: "© 2026 Your Name · CC BY 4.0"
+
+format:
+  html:
+    theme:                            # light/dark toggle in the navbar
+      light: [cosmo, theme.scss]
+      dark: [darkly, theme-dark.scss]
+    code-copy: true                   # copy button on code blocks
+    anchor-sections: true             # link icon next to headings
+```
+
+## Render and preview
+
+All commands are run from the project root in a terminal. RStudio, Positron and VS Code have buttons that run the same commands.
+
+| Command | What it does | Use it when |
+|---|---|---|
+| `quarto preview` | Renders the site, opens it in a browser, and **re-renders the page you save** with live reload | Writing and styling |
+| `quarto render` | Renders the whole site into `_site/` | Before committing |
+| `quarto render example-analysis.qmd` | Renders one page | Testing a single vignette |
+
+Stop `quarto preview` with `Ctrl + C`.
+
+### How freeze works
+
+With `freeze: auto`:
+
+1. The first time a page renders, its code runs, and the results are stored in `_freeze/<page>/`.
+2. Later renders **reuse those results** unless that page's `.qmd` has changed since.
+3. GitHub Actions does the same thing. It finds the results in `_freeze/` and never runs R, so it needs neither R, packages nor `data/`.
+
+Consequences:
+
+- **Commit `_freeze/` together with the `.qmd` it belongs to.** If you push a changed `.qmd` without re-rendering it, the CI build tries to run R and fails.
+- Freeze tracks the `.qmd` only, **not** the data or `R/` helpers. After changing `data/` or `R/`, force a re-run of the affected page:
+
+  ```bash
+  quarto render example-analysis.qmd    # an explicit single-page render always re-executes
+  ```
+
+- To re-run everything: delete `_freeze/` and run `quarto render`.
+
+### Common problems
+
+| Symptom | Fix |
+|---|---|
+| `there is no package called 'x'` | `install.packages("x")` in R |
+| `cannot open file 'data/x.rds'` | Paths are relative to the project root; check spelling and that the file exists |
+| A figure didn't update after changing data | Freeze reused old results; `quarto render page.qmd` |
+| A page is missing from the site | Check `project.render`; files starting with `_` and the `sandbox/` folder are excluded |
+| A page doesn't appear in the navbar | Add it to `website.navbar.left` |
+| A style change doesn't show | Hard-refresh the browser (`Ctrl + Shift + R`); check the CSS selector in DevTools |
+| A cross-reference shows `?@fig-x` | The label must start with `fig-` and the chunk must have a `fig-cap` |
+
+## Publish with GitHub Actions
+
+GitHub Actions publishes the site every time you push. The workflow renders it from `_freeze/` and pushes the HTML to a branch called `gh-pages`, which GitHub Pages serves at `https://USER.github.io/REPO/`.
+
+### The workflow file
+
+`.github/workflows/publish.yml`:
+
+```yaml
+name: Quarto Publish
+
+on:
+  workflow_dispatch:        # adds a "Run workflow" button in the Actions tab
+  push:
+    branches: main          # run on every push to main
+
+permissions:
+  contents: write           # allow the workflow to push to gh-pages
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest  # a fresh Linux machine provided by GitHub
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render and publish to gh-pages
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+There is no step that installs R. With `freeze: auto` and `_freeze/` committed, R is not needed.
+
+### One-time setup
+
+Do this once per new repository:
+
+1. **Render and commit everything:**
+
+   ```bash
+   quarto render
+   git add .
+   git commit -m "Initial site"
+   git push
+   ```
+
+2. **Create the `gh-pages` branch** by publishing once from your computer:
+
+   ```bash
+   quarto publish gh-pages
+   ```
+
+   Answer `Y` to the prompt. This creates the `gh-pages` branch and a `_publish.yml` file. Commit `_publish.yml`:
+
+   ```bash
+   git add _publish.yml
+   git commit -m "Add publish config"
+   git push
+   ```
+
+3. **Point GitHub Pages at the branch.** On GitHub, open **Settings → Pages**. Under *Build and deployment*, set *Source* to **Deploy from a branch**, then set *Branch* to **`gh-pages`** and the folder to **`/ (root)`**, and click **Save**.
+
+4. **Check workflow permissions.** Under **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions**. The `permissions:` block in the workflow usually covers this, but some organisations restrict it.
+
+5. **Watch it run.** Open the **Actions** tab. The *Quarto Publish* workflow should turn green in about a minute, and the site will be live at `https://USER.github.io/REPO/`.
+
+6. **Add the link to the repository page.** On the repository's main page, click the ⚙ next to *About* and tick **Use your GitHub Pages website**.
+
+### Day-to-day workflow
+
+```bash
+# 1. edit .qmd files, preview as you go
+quarto preview
+
+# 2. render what you changed (updates _freeze/)
+quarto render
+
+# 3. commit source AND _freeze/, then push
+git add .
+git commit -m "Add leaf litter vignette"
+git push
+# 4. the Action publishes; check the Actions tab
+```
+
+### Troubleshooting the Action
+
+| Error in the Actions log | Cause and fix |
+|---|---|
+| `R installation not found` / `there is no package called ...` | A changed `.qmd` was pushed without its `_freeze/`. Run `quarto render` locally, commit `_freeze/`, and push. |
+| `Permission ... denied to github-actions[bot]` (403) | Set workflow permissions to *Read and write* (step 4 above). |
+| `gh-pages branch not found` | Run `quarto publish gh-pages` locally once (step 2 above). |
+| The site shows a 404 | Wait a few minutes after the first deploy; check **Settings → Pages** points at `gh-pages`. |
+| The site has no styling / broken links | Check `site-url` in `_quarto.yml` matches the Pages URL. |
+
+### Alternative: commit the `docs/` folder
+
+This is the simpler method used in earlier projects. There is no Action: you render locally, and the HTML itself is committed.
+
+1. In `_quarto.yml`, uncomment `output-dir: docs`.
+2. Run `quarto render`, then commit and push `docs/`.
+3. **Settings → Pages**: *Deploy from a branch*, branch `main`, folder **`/docs`**.
+4. Delete `.github/workflows/publish.yml`.
+
+The drawback is that every render adds many changed HTML files to your commits.
+
+### Alternative: run the code on GitHub
+
+If you want CI to re-execute every page, which checks that the code runs on a clean machine, add R and the packages to the workflow before the publish step, and use [`renv`](https://rstudio.github.io/renv/) to record package versions:
+
+```yaml
+      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-renv@v2
+```
+
+This requires all data the pages read to be in the repository, and builds become much slower. For most papers, freeze is the better choice.
+
+## Git essentials
+
+```bash
+git status                 # what changed?
+git add file.qmd           # stage a file (git add . stages everything)
+git commit -m "message"    # save a snapshot
+git push                   # send it to GitHub (triggers the Action)
+git pull                   # get changes made elsewhere (e.g., by a co-author)
+git log --oneline          # history
+```
+
+- **Commit often, with messages that say what changed** ("finished survival vignette", "update figure 2 colours").
+- **Use a branch for big changes.** Run `git switch -c new-analysis`, work there, then open a pull request or merge into `main`. The site only publishes from `main`.
+- **Keep large files out.** GitHub rejects files over 100 MB and warns above 50 MB. Add large outputs to `.gitignore` (the lizard project ignores e.g. `/data/lizard_ranges.rds`) and mention in the datasets panel that they are *not tracked in the repository*.
+- **Never commit secrets** (API keys, passwords) or data you are not allowed to share.
+
+## Adapting the template for a new paper
+
+- [ ] Create the repository from the template and clone it ([Get your own copy](#get-your-own-copy)).
+- [ ] Fill in `_quarto.yml`: title, banner, footer, `site-url`, GitHub link.
+- [ ] Set the palette in `styles.css`, `theme.scss` and `R/plot-theme.R`.
+- [ ] Put raw data in `raw_data/`, write processing scripts in `scripts/`, and save the outputs to `data/`.
+- [ ] Rename `example-analysis.qmd` to your first vignette (e.g., `leaf-litter-retreat.qmd`), and add one `.qmd` per Results section.
+- [ ] Update the navbar entries in `_quarto.yml`.
+- [ ] Rewrite `index.qmd`: the overview, one card per vignette, and one line per dataset.
+- [ ] Remove `tutorial.qmd` from the navbar and the Start Here cards (or delete it).
+- [ ] Update `README.md`.
+- [ ] Run `quarto render`, commit, and push. Then do the [one-time setup](#one-time-setup).
+- [ ] At submission, archive a release on Zenodo (GitHub integration) to get a DOI, and cite it in the Data Availability statement.
+
+## Going further
+
+- **A separate supplement.** For a journal-formatted SI document, create `supplement/` with its own `_quarto.yml` (e.g., `format: docx` or `pdf`), exclude it from the website with `"!supplement/"`, and render it on its own (`quarto render supplement/`). The green anole project does this.
+- **Slides.** In the same way, put talks in `presentations/<name>/` with their own `_quarto.yml` and `format: revealjs`, and exclude `"!presentations/"`. The lizard biogeography project does this.
+- **Reproducible packages.** `renv::init()` records the exact package versions in `renv.lock`, and `renv::restore()` reinstalls them on another machine.
+- **Citations.** Add `bibliography: references.bib` to the front matter and cite with `[@smith2020]`.
+- **Reference:** the Quarto guides for [websites](https://quarto.org/docs/websites/), [HTML options](https://quarto.org/docs/reference/formats/html.html), [code cells](https://quarto.org/docs/reference/cells/cells-knitr.html), [cross-references](https://quarto.org/docs/authoring/cross-references.html) and [GitHub Pages](https://quarto.org/docs/publishing/github-pages.html).
+
+## Live demo
+
+These are the layout tools from [Writing a `.qmd` vignette](#layout-tools), rendered.
+
+::: {.callout-note}
+## A note callout
+Use callouts for asides: assumptions, caveats, links to the manuscript.
+:::
+
+::: {.callout-warning collapse="true"}
+## A collapsed warning (click to open)
+Collapsed callouts keep long details out of the way.
+:::
+
+::: {.panel-tabset}
+## Canopy
+Tabsets show alternatives side by side, e.g. the same plot for two microhabitats.
+
+## Leaf litter
+The second tab.
+:::
+
+:::: {.columns}
+::: {.column width="49%"}
+**Left column.** Columns are handy for paired photos or a figure next to its explanation.
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+**Right column.** The 2% empty column acts as a gutter.
+:::
+::::
+
+Inline chips: [setosa]{.chip .group-a}, [versicolor]{.chip .group-b}, [virginica]{.chip .group-c}.

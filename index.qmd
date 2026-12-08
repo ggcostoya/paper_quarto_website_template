@@ -1,0 +1,73 @@
+---
+title: "[Title of your paper]"
+toc: false
+---
+
+::: {.callout-tip}
+## You are looking at the template
+
+This is an example **Start Here** page. Replace the text in `[brackets]` with your own. The [Tutorial](tutorial.qmd) explains how the website is built and how to adapt it for a new paper.
+:::
+
+## Overview
+
+<!-- Optional: two photos side by side. Put the files in images/ and uncomment.
+:::: {.columns}
+::: {.column width="49%"}
+![](images/photo-1.jpg){.hero-img}
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+![](images/photo-2.jpg){.hero-img}
+:::
+::::
+-->
+
+This website contains the supplementary code and data for our manuscript on [one-sentence description of the study].
+
+[Two or three sentences of background: what was known, the gap or paradox, and the question you ask.] [Two or three sentences on what you did and what you found.]
+
+The analyses are organized into vignettes that follow the structure of the results in the manuscript. In each vignette, code is folded by default (click on "Code" to expand a chunk). Chunks that take a long time to run or need large raw files not included in this repository are not evaluated (`eval = FALSE`). Their outputs are saved as RDS files in the `data` folder, so every figure and table can be reproduced from the data included here.
+
+<!-- Optional: a summary figure of the paper.
+![**Figure 1.** [Caption.] The code used to build this figure is in `scripts/plot-figure-1.R`.](images/figure_1.png){fig-align="center"}
+-->
+
+## Vignettes and analysis
+
+::: {.vignette-cards}
+
+::: {.vignette-card}
+[Step 1]{.vignette-step}
+[[Petal size differs among species](example-analysis.qmd)]{.vignette-title}
+[An example vignette. We load a processed dataset, compute petal area, compare it among three *Iris* species, and summarise it with a bootstrap (Fig. 1; Table S1).]{.vignette-desc}
+:::
+
+::: {.vignette-card}
+[Step 2 · Planned]{.vignette-step}
+[Your second results section]{.vignette-title}
+[One or two sentences on what this vignette does and which figures and tables of the manuscript it reproduces (Fig. 2; Table S2).]{.vignette-desc}
+:::
+
+::: {.vignette-card}
+[Guide]{.vignette-step}
+[[How this website is built](tutorial.qmd)]{.vignette-title}
+[A step-by-step tutorial: project structure, writing and styling `.qmd` pages, rendering and previewing, and publishing automatically with GitHub Actions.]{.vignette-desc}
+:::
+
+:::
+
+## Datasets
+
+The following datasets are used in this analysis and stored in the `data` folder:
+
+::: {.data-panel}
+
+- `example_data.rds` - Sepal and petal measurements (cm) of 150 *Iris* flowers from three species (built from R's `iris` dataset by `scripts/process-example-data.R`).
+
+- `example_bootstrap.rds` - Mean petal area (cm²) per species with 95% bootstrap confidence intervals, saved by the [example vignette](example-analysis.qmd).
+
+:::
+
+The raw data used to build these datasets are [large / not ours to share] and are not included in this repository. The scripts used to process them are stored in the `scripts` folder and expect the raw files to be in a `raw_data` folder at the root of the repository. [Where to get the raw data, e.g. a Zenodo DOI.]

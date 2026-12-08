@@ -1,0 +1,78 @@
+# =============================================================================
+# _quarto.yml: project-wide settings for the website
+# Every .qmd in the project inherits these options. A page can override any of
+# them in its own YAML front matter. See the Tutorial page for a walkthrough.
+# =============================================================================
+
+project:
+  type: website
+  title: "paper-quarto-website-template"   # TODO: your repository name
+  # Which files become pages. "!folder/" excludes a folder: sandbox/ holds
+  # scratch notebooks that should never be published.
+  render:
+    - "*.qmd"
+    - "!sandbox/"
+  # The rendered site goes to _site/ (the default, gitignored). GitHub Actions
+  # rebuilds it on every push. To use the older "commit the docs/ folder"
+  # method instead, uncomment the next line (see Tutorial > Publish).
+  # output-dir: docs
+
+execute:
+  # Re-run a page's code only when its .qmd changes. Results are stored in
+  # _freeze/, which IS committed, so GitHub Actions can build the site
+  # without R, packages or data.
+  freeze: auto
+  warning: false
+  message: false
+
+website:
+  # TODO: replace with your GitHub Pages URL
+  site-url: "https://USER.github.io/REPO/"
+  # Banner with the paper title, pinned above the navbar
+  announcement:
+    dismissable: false
+    position: above-navbar
+    content: "**[Title of your paper goes here]**"   # TODO
+  page-footer:
+    left: "[Short paper title] · Supplementary code and data"   # TODO
+    right: "Built with [Quarto](https://quarto.org)"
+  navbar:
+    title: false            # the announcement banner already shows the title
+    left:
+      - href: index.qmd
+        text: Start Here
+      - href: example-analysis.qmd
+        text: Example Analysis
+      # add one entry per vignette, in the order of the Results, e.g.
+      # - href: step-2-name.qmd
+      #   text: "Step 2 name"
+      - href: tutorial.qmd
+        text: Tutorial      # TODO: remove once you have adapted the template
+    right:
+      - icon: github
+        href: https://github.com/USER/REPO   # TODO
+        aria-label: GitHub
+
+format:
+  html:
+    # Three styling layers: Bootswatch theme -> theme.scss variables -> styles.css rules
+    theme:
+      - cosmo
+      - theme.scss
+    css: styles.css
+    toc: true
+    lightbox: true          # click a figure to enlarge it
+    smooth-scroll: true
+    fig-cap-location: bottom
+
+knitr:
+  opts_chunk:
+    dev: png
+    dpi: 350
+    # Figure sizes share one scale (6 in = 70% of the text column, 8.5 in =
+    # 100%) so that text looks the same size in every plot. Override per chunk
+    # with #| fig-width / #| out.width.
+    fig.width: 6
+    fig.height: 4
+    fig.align: center
+    out.width: "70%"

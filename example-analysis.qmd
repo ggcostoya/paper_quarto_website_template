@@ -1,0 +1,141 @@
+---
+title: "Example analysis: petal size differs among species"
+format:
+  html:
+    code-fold: true
+    code-tools: true
+    code-summary: "Show code"
+---
+
+```{r r-setup}
+#| code-summary: "R setup"
+
+# packages
+library(tidyverse)
+library(kableExtra)
+
+# scripts
+source("R/plot-theme.R")
+set_plot_theme()
+
+# options
+options(
+  dplyr.summarise.inform = FALSE,
+  knitr.table.html.attr = "quarto-disable-processing=true"
+)
+```
+
+::: {.callout-note collapse="true"}
+## About this page
+
+This is the template's example vignette. It shows each convention described in the [Tutorial](tutorial.qmd): a setup chunk, labelled and folded chunks, an `eval: false` chunk that saves its output, inline R, a figure and a table with cross-references, and an equation. Replace it with your first Results section.
+:::
+
+## Overview
+
+Each vignette follows one section of the Results in the manuscript. It opens with a short overview of the question and the data, and each section that follows explains in prose what the code below it does. Here we use the built-in `iris` dataset to ask whether petal size differs among three species of *Iris*: [setosa]{.chip .group-a}, [versicolor]{.chip .group-b} and [virginica]{.chip .group-c}.
+
+The processed dataset is stored in `data/example_data.rds` and was built from the raw data by `scripts/process-example-data.R`.
+
+## Data
+
+```{r load-data}
+#| code-summary: "Load the processed dataset"
+example_data <- readRDS("data/example_data.rds")
+```
+
+The dataset contains `{r} nrow(example_data)` individuals from `{r} n_distinct(example_data$species)` species. Each row is one flower. The first rows are shown in @tbl-data-head.
+
+```{r}
+#| label: tbl-data-head
+#| tbl-cap: "First six rows of `data/example_data.rds`."
+example_data |>
+  head() |>
+  kable(digits = 1) |>
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE)
+```
+
+## Petal size across species
+
+We describe petal size as petal area, approximated as an ellipse:
+
+$$
+A = \frac{\pi}{4} \, L \, W
+$$
+
+where $L$ is petal length and $W$ is petal width (cm). @fig-petal-area shows that petal area increases from *setosa* to *virginica* (Fig. 1 in the manuscript).
+
+```{r}
+#| label: fig-petal-area
+#| code-summary: "Compute petal area and plot it by species"
+#| fig-cap: "**Petal area differs among species.** Points are individual flowers; the black point and bar show the mean ± SD."
+example_data <- example_data |>
+  mutate(petal_area = pi / 4 * petal_length * petal_width)
+
+ggplot(example_data, aes(x = species, y = petal_area, color = species)) +
+  geom_jitter(width = 0.15, alpha = 0.5, size = 1.5) +
+  stat_summary(
+    fun = mean, fun.min = \(x) mean(x) - sd(x), fun.max = \(x) mean(x) + sd(x),
+    color = "black"
+  ) +
+  scale_color_manual(values = group_colors, guide = "none") +
+  labs(x = NULL, y = expression("Petal area (cm"^2 * ")"))
+```
+
+## A slow step, saved to disk
+
+Some steps take too long to run every time the site is rendered, or need raw files that are not in the repository. We set these chunks to `eval: false`, save their output as an `.rds` file in `data/`, and read it back in the next chunk. Here, a bootstrap of mean petal area stands in for such a step.
+
+```{r run-bootstrap}
+#| code-summary: "Bootstrap mean petal area (not evaluated; output saved to data/)"
+#| eval: false
+set.seed(42)
+example_bootstrap <- example_data |>
+  group_by(species) |>
+  summarise(
+    boot = list(replicate(5000, mean(sample(petal_area, replace = TRUE))))
+  ) |>
+  mutate(
+    mean = map_dbl(boot, mean),
+    lower = map_dbl(boot, quantile, 0.025),
+    upper = map_dbl(boot, quantile, 0.975)
+  ) |>
+  select(-boot)
+
+saveRDS(example_bootstrap, "data/example_bootstrap.rds")
+```
+
+```{r}
+#| label: tbl-bootstrap
+#| code-summary: "Load bootstrap results and build table"
+#| tbl-cap: "Mean petal area (cm²) per species with 95% bootstrap confidence intervals (Table S1 in the manuscript)."
+example_bootstrap <- readRDS("data/example_bootstrap.rds")
+
+example_bootstrap |>
+  mutate(across(where(is.numeric), \(x) round(x, 2))) |>
+  rename(Species = species, Mean = mean, `Lower 95% CI` = lower, `Upper 95% CI` = upper) |>
+  kable() |>
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE)
+```
+
+*Virginica* petals are on average `{r} round(example_bootstrap$mean[example_bootstrap$species == "virginica"] / example_bootstrap$mean[example_bootstrap$species == "setosa"], 0)` times larger than *setosa* petals (@tbl-bootstrap).
+
+## Relationship between petal length and width
+
+Wide figures can override the project defaults from `_quarto.yml` (6 × 4 in at 70% width) with chunk options. @fig-length-width uses facets and a full-width layout.
+
+```{r}
+#| label: fig-length-width
+#| code-summary: "Plot petal length against width for each species"
+#| fig-cap: "**Petal length and width are correlated within each species.** Lines are linear fits with 95% confidence bands."
+#| fig-width: 8.5
+#| fig-height: 3.2
+#| out-width: 100%
+ggplot(example_data, aes(x = petal_width, y = petal_length, color = species)) +
+  geom_point(alpha = 0.6, size = 1.5) +
+  geom_smooth(method = "lm", formula = y ~ x, color = "black", linewidth = 0.6) +
+  scale_color_manual(values = group_colors, guide = "none") +
+  facet_wrap(~species, scales = "free") +
+  labs(x = "Petal width (cm)", y = "Petal length (cm)") +
+  theme_site(facets = TRUE)
+```

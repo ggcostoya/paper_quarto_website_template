@@ -1,0 +1,21 @@
+# Quarto internals and the rendered site (rebuilt by GitHub Actions)
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+*_cache/
+
+# Large or private inputs: keep them out of the repository
+/raw_data/
+
+# Scratch work and personal notes
+/sandbox/
+/_notes/
+
+# OS / editor clutter
+.DS_Store
+.Rproj.user/
+.Rhistory
+.RData
+
+# NOTE: _freeze/ is deliberately NOT ignored. It stores the results of your
+# code so GitHub Actions can publish the site without running R.
