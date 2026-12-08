@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://USER.github.io/REPO/tutorial.html</loc>
-    <lastmod>2026-12-08T15:04:44.215Z</lastmod>
+    <loc>https://ggcostoya.github.io/paper_quarto_website_template/tutorial.html</loc>
+    <lastmod>2026-12-08T15:08:01.247Z</lastmod>
   </url>
   <url>
-    <loc>https://USER.github.io/REPO/example-analysis.html</loc>
-    <lastmod>2026-12-08T15:04:44.215Z</lastmod>
+    <loc>https://ggcostoya.github.io/paper_quarto_website_template/example-analysis.html</loc>
+    <lastmod>2026-12-08T15:08:01.247Z</lastmod>
   </url>
   <url>
-    <loc>https://USER.github.io/REPO/index.html</loc>
-    <lastmod>2026-12-08T15:04:44.215Z</lastmod>
+    <loc>https://ggcostoya.github.io/paper_quarto_website_template/index.html</loc>
+    <lastmod>2026-12-08T15:08:01.247Z</lastmod>
   </url>
 </urlset>

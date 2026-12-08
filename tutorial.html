@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Tutorial: building a paper website with Quarto – paper-quarto-website-template</title>
+<title>Tutorial: building a paper website with Quarto – paper_quarto_website_template</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -144,7 +144,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/USER/REPO"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/ggcostoya/paper_quarto_website_template"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -319,16 +319,29 @@ Note
 </section>
 <section id="get-your-own-copy" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="get-your-own-copy"><span class="header-section-number">3</span> Get your own copy</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Throughout this page, replace <code>USER</code> with your GitHub username and <code>REPO</code> with your repository’s name. For example, this template lives at <code>github.com/ggcostoya/paper_quarto_website_template</code> and is published at <a href="https://ggcostoya.github.io/paper_quarto_website_template/" class="uri">https://ggcostoya.github.io/paper_quarto_website_template/</a>.</p>
+</div>
+</div>
 <section id="create-a-repository-from-the-template" class="level3" data-number="3.1">
 <h3 data-number="3.1" class="anchored" data-anchor-id="create-a-repository-from-the-template"><span class="header-section-number">3.1</span> Create a repository from the template</h3>
 <ol type="1">
-<li>On the template’s GitHub page, click <strong>Use this template → Create a new repository</strong>.</li>
+<li>On the <a href="https://github.com/ggcostoya/paper_quarto_website_template">template’s GitHub page</a>, click <strong>Use this template → Create a new repository</strong>.</li>
 <li>Choose an owner and a name. The name becomes part of the website address: <code>https://USER.github.io/REPO/</code>. Short, hyphenated names work well (e.g., <code>green-anole-litter</code>).</li>
 <li>Choose <strong>Public</strong>. GitHub Pages is free for public repositories.</li>
 <li>Click <strong>Create repository</strong>.</li>
 </ol>
 <p>With the GitHub CLI, the same in one line:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create my-paper <span class="at">--template</span> USER/paper-quarto-website-template <span class="at">--public</span> <span class="at">--clone</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create my-paper <span class="at">--template</span> ggcostoya/paper_quarto_website_template <span class="at">--public</span> <span class="at">--clone</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="clone-it-to-your-computer" class="level3" data-number="3.2">
 <h3 data-number="3.2" class="anchored" data-anchor-id="clone-it-to-your-computer"><span class="header-section-number">3.2</span> Clone it to your computer</h3>
@@ -1053,37 +1066,53 @@ Tip
 <section id="one-time-setup" class="level3" data-number="9.2">
 <h3 data-number="9.2" class="anchored" data-anchor-id="one-time-setup"><span class="header-section-number">9.2</span> One-time setup</h3>
 <p>Do this once per new repository:</p>
-<ol type="1">
+<ol start="0" type="1">
+<li><p><strong>Tell git who you are</strong> (once per computer). Quarto signs the commit it makes on <code>gh-pages</code> with these, and stops with <em>git user.name and/or user.email is not configured</em> if they are missing. Use the email of your GitHub account:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.name <span class="st">"Your Name"</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.email <span class="st">"you@example.com"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p><strong>Render and commit everything:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Initial site"</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Initial site"</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p><strong>Create the <code>gh-pages</code> branch</strong> by publishing once from your computer:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> publish gh-pages</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Answer <code>Y</code> to the prompt. This creates the <code>gh-pages</code> branch and a <code>_publish.yml</code> file. Commit <code>_publish.yml</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add _publish.yml</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add publish config"</span></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> publish gh-pages</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Answer <code>Y</code> to the prompt. This renders the site, creates the <code>gh-pages</code> branch, pushes the HTML to it, and opens the site in your browser. Depending on your Quarto version, it may also create a <code>_publish.yml</code> file. If it does, commit and push it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add _publish.yml</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add publish config"</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>The first workflow run is red, and that’s expected
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The push in step 1 already started the workflow, before <code>gh-pages</code> existed. That run fails with <em>the remote origin does not have a branch named “gh-pages”</em>. Once step 2 is done, start a new run (step 5). You can ignore the old red one.</p>
+</div>
+</div></li>
 <li><p><strong>Point GitHub Pages at the branch.</strong> On GitHub, open <strong>Settings → Pages</strong>. Under <em>Build and deployment</em>, set <em>Source</em> to <strong>Deploy from a branch</strong>, then set <em>Branch</em> to <strong><code>gh-pages</code></strong> and the folder to <strong><code>/ (root)</code></strong>, and click <strong>Save</strong>.</p></li>
 <li><p><strong>Check workflow permissions.</strong> Under <strong>Settings → Actions → General → Workflow permissions</strong>, choose <strong>Read and write permissions</strong>. The <code>permissions:</code> block in the workflow usually covers this, but some organisations restrict it.</p></li>
-<li><p><strong>Watch it run.</strong> Open the <strong>Actions</strong> tab. The <em>Quarto Publish</em> workflow should turn green in about a minute, and the site will be live at <code>https://USER.github.io/REPO/</code>.</p></li>
+<li><p><strong>Run the workflow.</strong> Open the <strong>Actions</strong> tab, click <strong>Quarto Publish</strong> in the sidebar, then <strong>Run workflow → main → Run workflow</strong>. Use this button rather than <em>Re-run jobs</em> on the old red run. The run should turn green in about a minute, and the site will be live at <code>https://USER.github.io/REPO/</code>. From now on, every push to <code>main</code> starts a run automatically.</p></li>
 <li><p><strong>Add the link to the repository page.</strong> On the repository’s main page, click the ⚙ next to <em>About</em> and tick <strong>Use your GitHub Pages website</strong>.</p></li>
 </ol>
 </section>
 <section id="day-to-day-workflow" class="level3" data-number="9.3">
 <h3 data-number="9.3" class="anchored" data-anchor-id="day-to-day-workflow"><span class="header-section-number">9.3</span> Day-to-day workflow</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. edit .qmd files, preview as you go</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. render what you changed (updates _freeze/)</span></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. commit source AND _freeze/, then push</span></span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add leaf litter vignette"</span></span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. the Action publishes; check the Actions tab</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. edit .qmd files, preview as you go</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. render what you changed (updates _freeze/)</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. commit source AND _freeze/, then push</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add leaf litter vignette"</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. the Action publishes; check the Actions tab</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="troubleshooting-the-action" class="level3" data-number="9.4">
 <h3 data-number="9.4" class="anchored" data-anchor-id="troubleshooting-the-action"><span class="header-section-number">9.4</span> Troubleshooting the Action</h3>
@@ -1108,14 +1137,18 @@ Tip
 <td>Set workflow permissions to <em>Read and write</em> (step 4 above).</td>
 </tr>
 <tr class="odd">
-<td><code>gh-pages branch not found</code></td>
-<td>Run <code>quarto publish gh-pages</code> locally once (step 2 above).</td>
+<td><code>the remote origin does not have a branch named "gh-pages"</code></td>
+<td>Run <code>quarto publish gh-pages</code> locally once (step 2 above), then start a new run with <strong>Run workflow</strong>.</td>
 </tr>
 <tr class="even">
+<td>Locally: <code>git user.name and/or user.email is not configured</code></td>
+<td>Set them with <code>git config --global</code> (step 0 above).</td>
+</tr>
+<tr class="odd">
 <td>The site shows a 404</td>
 <td>Wait a few minutes after the first deploy; check <strong>Settings → Pages</strong> points at <code>gh-pages</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>The site has no styling / broken links</td>
 <td>Check <code>site-url</code> in <code>_quarto.yml</code> matches the Pages URL.</td>
 </tr>
@@ -1136,19 +1169,19 @@ Tip
 <section id="alternative-run-the-code-on-github" class="level3" data-number="9.6">
 <h3 data-number="9.6" class="anchored" data-anchor-id="alternative-run-the-code-on-github"><span class="header-section-number">9.6</span> Alternative: run the code on GitHub</h3>
 <p>If you want CI to re-execute every page, which checks that the code runs on a clean machine, add R and the packages to the workflow before the publish step, and use <a href="https://rstudio.github.io/renv/"><code>renv</code></a> to record package versions:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> r-lib/actions/setup-r@v2</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> r-lib/actions/setup-renv@v2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> r-lib/actions/setup-r@v2</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> r-lib/actions/setup-renv@v2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This requires all data the pages read to be in the repository, and builds become much slower. For most papers, freeze is the better choice.</p>
 </section>
 </section>
 <section id="git-essentials" class="level2" data-number="10">
 <h2 data-number="10" class="anchored" data-anchor-id="git-essentials"><span class="header-section-number">10</span> Git essentials</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status                 <span class="co"># what changed?</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add file.qmd           <span class="co"># stage a file (git add . stages everything)</span></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"message"</span>    <span class="co"># save a snapshot</span></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                   <span class="co"># send it to GitHub (triggers the Action)</span></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull                   <span class="co"># get changes made elsewhere (e.g., by a co-author)</span></span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span>          <span class="co"># history</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status                 <span class="co"># what changed?</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add file.qmd           <span class="co"># stage a file (git add . stages everything)</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"message"</span>    <span class="co"># save a snapshot</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                   <span class="co"># send it to GitHub (triggers the Action)</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull                   <span class="co"># get changes made elsewhere (e.g., by a co-author)</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span>          <span class="co"># history</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong>Commit often, with messages that say what changed</strong> (“finished survival vignette”, “update figure 2 colours”).</li>
 <li><strong>Use a branch for big changes.</strong> Run <code>git switch -c new-analysis</code>, work there, then open a pull request or merge into <code>main</code>. The site only publishes from <code>main</code>.</li>
@@ -1199,7 +1232,7 @@ Tip
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1208,7 +1241,7 @@ Tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Collapsed callouts keep long details out of the way.</p>
 </div>
@@ -1313,7 +1346,7 @@ Tip
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/USER\.github\.io\/REPO\/");
+        var filterRegex = new RegExp("https:\/\/ggcostoya\.github\.io\/paper_quarto_website_template\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

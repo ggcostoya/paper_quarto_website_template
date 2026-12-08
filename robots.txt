@@ -1,1 +1,1 @@
-Sitemap: https://USER.github.io/REPO/sitemap.xml
+Sitemap: https://ggcostoya.github.io/paper_quarto_website_template/sitemap.xml
