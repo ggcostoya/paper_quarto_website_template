@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Tutorial: building a paper website with Quarto – paper-quarto-website-template</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-993615bec231d6057790b9e3465a04b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c72a1375f39098be2c73610449c67930.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <div id="quarto-announcement" data-announcement-id="1eb231c17c7dfb45135834416f9e39d8" class="alert alert-primary hidden"><div class="quarto-announcement-content">
+<p><strong>[Title of your paper goes here]</strong></p>
+</div></div>
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Start Here</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./example-analysis.html"> 
+<span class="menu-text">Example Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./tutorial.html" aria-current="page"> 
+<span class="menu-text">Tutorial</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/USER/REPO"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-this-template-is" id="toc-what-this-template-is" class="nav-link active" data-scroll-target="#what-this-template-is"><span class="header-section-number">1</span> What this template is</a></li>
+  <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link" data-scroll-target="#prerequisites"><span class="header-section-number">2</span> Prerequisites</a></li>
+  <li><a href="#get-your-own-copy" id="toc-get-your-own-copy" class="nav-link" data-scroll-target="#get-your-own-copy"><span class="header-section-number">3</span> Get your own copy</a>
+  <ul class="collapse">
+  <li><a href="#create-a-repository-from-the-template" id="toc-create-a-repository-from-the-template" class="nav-link" data-scroll-target="#create-a-repository-from-the-template"><span class="header-section-number">3.1</span> Create a repository from the template</a></li>
+  <li><a href="#clone-it-to-your-computer" id="toc-clone-it-to-your-computer" class="nav-link" data-scroll-target="#clone-it-to-your-computer"><span class="header-section-number">3.2</span> Clone it to your computer</a></li>
+  <li><a href="#replace-the-placeholders" id="toc-replace-the-placeholders" class="nav-link" data-scroll-target="#replace-the-placeholders"><span class="header-section-number">3.3</span> Replace the placeholders</a></li>
+  </ul></li>
+  <li><a href="#project-structure" id="toc-project-structure" class="nav-link" data-scroll-target="#project-structure"><span class="header-section-number">4</span> Project structure</a></li>
+  <li><a href="#the-_quarto.yml-file" id="toc-the-_quarto.yml-file" class="nav-link" data-scroll-target="#the-_quarto.yml-file"><span class="header-section-number">5</span> The <code>_quarto.yml</code> file</a>
+  <ul class="collapse">
+  <li><a href="#project" id="toc-project" class="nav-link" data-scroll-target="#project"><span class="header-section-number">5.1</span> <code>project</code></a></li>
+  <li><a href="#execute" id="toc-execute" class="nav-link" data-scroll-target="#execute"><span class="header-section-number">5.2</span> <code>execute</code></a></li>
+  <li><a href="#website" id="toc-website" class="nav-link" data-scroll-target="#website"><span class="header-section-number">5.3</span> <code>website</code></a></li>
+  <li><a href="#format" id="toc-format" class="nav-link" data-scroll-target="#format"><span class="header-section-number">5.4</span> <code>format</code></a></li>
+  <li><a href="#knitr" id="toc-knitr" class="nav-link" data-scroll-target="#knitr"><span class="header-section-number">5.5</span> <code>knitr</code></a></li>
+  </ul></li>
+  <li><a href="#writing-a-.qmd-vignette" id="toc-writing-a-.qmd-vignette" class="nav-link" data-scroll-target="#writing-a-.qmd-vignette"><span class="header-section-number">6</span> Writing a <code>.qmd</code> vignette</a>
+  <ul class="collapse">
+  <li><a href="#front-matter" id="toc-front-matter" class="nav-link" data-scroll-target="#front-matter"><span class="header-section-number">6.1</span> Front matter</a></li>
+  <li><a href="#markdown-basics" id="toc-markdown-basics" class="nav-link" data-scroll-target="#markdown-basics"><span class="header-section-number">6.2</span> Markdown basics</a></li>
+  <li><a href="#code-chunks" id="toc-code-chunks" class="nav-link" data-scroll-target="#code-chunks"><span class="header-section-number">6.3</span> Code chunks</a></li>
+  <li><a href="#the-setup-chunk" id="toc-the-setup-chunk" class="nav-link" data-scroll-target="#the-setup-chunk"><span class="header-section-number">6.4</span> The setup chunk</a></li>
+  <li><a href="#slow-steps-eval-false-save-read-back" id="toc-slow-steps-eval-false-save-read-back" class="nav-link" data-scroll-target="#slow-steps-eval-false-save-read-back"><span class="header-section-number">6.5</span> Slow steps: <code>eval: false</code> + save + read back</a></li>
+  <li><a href="#inline-r" id="toc-inline-r" class="nav-link" data-scroll-target="#inline-r"><span class="header-section-number">6.6</span> Inline R</a></li>
+  <li><a href="#figures-and-cross-references" id="toc-figures-and-cross-references" class="nav-link" data-scroll-target="#figures-and-cross-references"><span class="header-section-number">6.7</span> Figures and cross-references</a></li>
+  <li><a href="#tables" id="toc-tables" class="nav-link" data-scroll-target="#tables"><span class="header-section-number">6.8</span> Tables</a></li>
+  <li><a href="#layout-tools" id="toc-layout-tools" class="nav-link" data-scroll-target="#layout-tools"><span class="header-section-number">6.9</span> Layout tools</a></li>
+  <li><a href="#classes-connect-markdown-to-css" id="toc-classes-connect-markdown-to-css" class="nav-link" data-scroll-target="#classes-connect-markdown-to-css"><span class="header-section-number">6.10</span> Classes connect Markdown to CSS</a></li>
+  </ul></li>
+  <li><a href="#styling-and-customization" id="toc-styling-and-customization" class="nav-link" data-scroll-target="#styling-and-customization"><span class="header-section-number">7</span> Styling and customization</a>
+  <ul class="collapse">
+  <li><a href="#three-layers" id="toc-three-layers" class="nav-link" data-scroll-target="#three-layers"><span class="header-section-number">7.1</span> Three layers</a></li>
+  <li><a href="#re-brand-in-five-minutes" id="toc-re-brand-in-five-minutes" class="nav-link" data-scroll-target="#re-brand-in-five-minutes"><span class="header-section-number">7.2</span> Re-brand in five minutes</a></li>
+  <li><a href="#what-each-section-of-styles.css-does" id="toc-what-each-section-of-styles.css-does" class="nav-link" data-scroll-target="#what-each-section-of-styles.css-does"><span class="header-section-number">7.3</span> What each section of <code>styles.css</code> does</a></li>
+  <li><a href="#finding-the-selector-to-change" id="toc-finding-the-selector-to-change" class="nav-link" data-scroll-target="#finding-the-selector-to-change"><span class="header-section-number">7.4</span> Finding the selector to change</a></li>
+  <li><a href="#other-customizations" id="toc-other-customizations" class="nav-link" data-scroll-target="#other-customizations"><span class="header-section-number">7.5</span> Other customizations</a></li>
+  </ul></li>
+  <li><a href="#render-and-preview" id="toc-render-and-preview" class="nav-link" data-scroll-target="#render-and-preview"><span class="header-section-number">8</span> Render and preview</a>
+  <ul class="collapse">
+  <li><a href="#how-freeze-works" id="toc-how-freeze-works" class="nav-link" data-scroll-target="#how-freeze-works"><span class="header-section-number">8.1</span> How freeze works</a></li>
+  <li><a href="#common-problems" id="toc-common-problems" class="nav-link" data-scroll-target="#common-problems"><span class="header-section-number">8.2</span> Common problems</a></li>
+  </ul></li>
+  <li><a href="#publish-with-github-actions" id="toc-publish-with-github-actions" class="nav-link" data-scroll-target="#publish-with-github-actions"><span class="header-section-number">9</span> Publish with GitHub Actions</a>
+  <ul class="collapse">
+  <li><a href="#the-workflow-file" id="toc-the-workflow-file" class="nav-link" data-scroll-target="#the-workflow-file"><span class="header-section-number">9.1</span> The workflow file</a></li>
+  <li><a href="#one-time-setup" id="toc-one-time-setup" class="nav-link" data-scroll-target="#one-time-setup"><span class="header-section-number">9.2</span> One-time setup</a></li>
+  <li><a href="#day-to-day-workflow" id="toc-day-to-day-workflow" class="nav-link" data-scroll-target="#day-to-day-workflow"><span class="header-section-number">9.3</span> Day-to-day workflow</a></li>
+  <li><a href="#troubleshooting-the-action" id="toc-troubleshooting-the-action" class="nav-link" data-scroll-target="#troubleshooting-the-action"><span class="header-section-number">9.4</span> Troubleshooting the Action</a></li>
+  <li><a href="#alternative-commit-the-docs-folder" id="toc-alternative-commit-the-docs-folder" class="nav-link" data-scroll-target="#alternative-commit-the-docs-folder"><span class="header-section-number">9.5</span> Alternative: commit the <code>docs/</code> folder</a></li>
+  <li><a href="#alternative-run-the-code-on-github" id="toc-alternative-run-the-code-on-github" class="nav-link" data-scroll-target="#alternative-run-the-code-on-github"><span class="header-section-number">9.6</span> Alternative: run the code on GitHub</a></li>
+  </ul></li>
+  <li><a href="#git-essentials" id="toc-git-essentials" class="nav-link" data-scroll-target="#git-essentials"><span class="header-section-number">10</span> Git essentials</a></li>
+  <li><a href="#adapting-the-template-for-a-new-paper" id="toc-adapting-the-template-for-a-new-paper" class="nav-link" data-scroll-target="#adapting-the-template-for-a-new-paper"><span class="header-section-number">11</span> Adapting the template for a new paper</a></li>
+  <li><a href="#going-further" id="toc-going-further" class="nav-link" data-scroll-target="#going-further"><span class="header-section-number">12</span> Going further</a></li>
+  <li><a href="#live-demo" id="toc-live-demo" class="nav-link" data-scroll-target="#live-demo"><span class="header-section-number">13</span> Live demo</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Tutorial: building a paper website with Quarto</h1>
+<p class="subtitle lead">From cloning this template to a live, automatically published site</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="what-this-template-is" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="what-this-template-is"><span class="header-section-number">1</span> What this template is</h2>
+<p>This template turns the <strong>supplementary code of a paper</strong> into a website. Instead of a folder of loose scripts, readers get a site where each analysis is a readable page: prose explains each step, the code is folded beneath it, and the figures and tables of the manuscript appear as the code produces them.</p>
+<p>The design follows four conventions:</p>
+<ol type="1">
+<li><strong>One vignette per Results section.</strong> Each analysis page (a “vignette”) maps onto one section of the Results and says which figures and tables of the manuscript it reproduces (e.g., “Fig. 2, S3; Table S1”).</li>
+<li><strong>A “Start Here” hub.</strong> The landing page (<code>index.qmd</code>) summarises the study, links to each vignette with a card, and describes every dataset in the repository.</li>
+<li><strong>Small data in, large data out.</strong> Processed datasets live in <code>data/</code> as <code>.rds</code> files and are committed. Raw data (large rasters, private files) live in <code>raw_data/</code>, which is gitignored, and the scripts that process them live in <code>scripts/</code>.</li>
+<li><strong>Slow steps are saved, not re-run.</strong> Chunks that take hours or need raw data are set to <code>eval: false</code>. They save their output to <code>data/</code>, and the next chunk reads it back, so every figure can be rebuilt from the repository alone.</li>
+</ol>
+<p>The site is published automatically: every time you push to GitHub, a GitHub Action rebuilds it and publishes it to GitHub Pages.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This page is part of the template. Once you have adapted the template for your paper, remove it from the navbar in <code>_quarto.yml</code> (or delete <code>tutorial.qmd</code>).</p>
+</div>
+</div>
+</section>
+<section id="prerequisites" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="prerequisites"><span class="header-section-number">2</span> Prerequisites</h2>
+<p>Install the following once on your computer:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>What for</th>
+<th>Get it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Quarto</strong> (≥ 1.5)</td>
+<td>Renders <code>.qmd</code> files into the website</td>
+<td><a href="https://quarto.org/docs/get-started/" class="uri">https://quarto.org/docs/get-started/</a></td>
+</tr>
+<tr class="even">
+<td><strong>R</strong> (≥ 4.1)</td>
+<td>Runs the code in the vignettes</td>
+<td><a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a></td>
+</tr>
+<tr class="odd">
+<td><strong>An editor</strong></td>
+<td>RStudio, Positron, or VS Code with the Quarto extension</td>
+<td><a href="https://posit.co/download/rstudio-desktop/" class="uri">https://posit.co/download/rstudio-desktop/</a></td>
+</tr>
+<tr class="even">
+<td><strong>Git</strong></td>
+<td>Version control</td>
+<td><a href="https://git-scm.com/downloads" class="uri">https://git-scm.com/downloads</a></td>
+</tr>
+<tr class="odd">
+<td><strong>A GitHub account</strong></td>
+<td>Hosting the code and the website</td>
+<td><a href="https://github.com/" class="uri">https://github.com/</a></td>
+</tr>
+</tbody>
+</table>
+<p>The example vignette uses these R packages:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"kableExtra"</span>, <span class="st">"knitr"</span>, <span class="st">"rmarkdown"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Check that Quarto can find R and its packages:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> check</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>All sections of the output should end in <code>OK</code>. If the <code>knitr</code> section fails, install <code>rmarkdown</code> and <code>knitr</code> in R.</p>
+</section>
+<section id="get-your-own-copy" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="get-your-own-copy"><span class="header-section-number">3</span> Get your own copy</h2>
+<section id="create-a-repository-from-the-template" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="create-a-repository-from-the-template"><span class="header-section-number">3.1</span> Create a repository from the template</h3>
+<ol type="1">
+<li>On the template’s GitHub page, click <strong>Use this template → Create a new repository</strong>.</li>
+<li>Choose an owner and a name. The name becomes part of the website address: <code>https://USER.github.io/REPO/</code>. Short, hyphenated names work well (e.g., <code>green-anole-litter</code>).</li>
+<li>Choose <strong>Public</strong>. GitHub Pages is free for public repositories.</li>
+<li>Click <strong>Create repository</strong>.</li>
+</ol>
+<p>With the GitHub CLI, the same in one line:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create my-paper <span class="at">--template</span> USER/paper-quarto-website-template <span class="at">--public</span> <span class="at">--clone</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="clone-it-to-your-computer" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="clone-it-to-your-computer"><span class="header-section-number">3.2</span> Clone it to your computer</h3>
+<p>On your new repository’s page, click <strong>Code</strong> and copy the URL. Then, in a terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># SSH (recommended once you have added an SSH key to GitHub)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone git@github.com:USER/REPO.git</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># or HTTPS (asks for a personal access token instead of a password)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/USER/REPO.git</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> REPO</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open the folder in your editor. In RStudio, use <strong>File → New Project → Existing Directory</strong>. In Positron or VS Code, use <strong>File → Open Folder</strong>.</p>
+</section>
+<section id="replace-the-placeholders" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="replace-the-placeholders"><span class="header-section-number">3.3</span> Replace the placeholders</h3>
+<p>Search the project for <code>TODO</code> and <code>[</code> to find everything you need to change:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><code>_quarto.yml</code>: <code>project.title</code>, <code>site-url</code>, <code>announcement.content</code>, <code>page-footer</code>, and the GitHub <code>href</code></label></li>
+<li><label><input type="checkbox"><code>index.qmd</code>: title, overview, cards, datasets panel</label></li>
+<li><label><input type="checkbox"><code>README.md</code>: paper title, site link, contact</label></li>
+<li><label><input type="checkbox"><code>styles.css</code>, <code>theme.scss</code>, <code>R/plot-theme.R</code>: your colors (see <a href="#styling-and-customization">Styling and customization</a>)</label></li>
+<li><label><input type="checkbox">Replace <code>example-analysis.qmd</code> with your first vignette</label></li>
+</ul>
+</section>
+</section>
+<section id="project-structure" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="project-structure"><span class="header-section-number">4</span> Project structure</h2>
+<pre><code>REPO/
+├── _quarto.yml              # project-wide settings: navbar, theme, defaults
+├── index.qmd                # "Start Here" page (becomes index.html)
+├── example-analysis.qmd     # one vignette per Results section
+├── tutorial.qmd             # this page
+├── theme.scss               # Bootstrap variables: colors, fonts, sizes
+├── styles.css               # component styles: banner, navbar, cards, ...
+├── R/
+│   └── plot-theme.R         # ggplot theme + colors matching the site
+├── scripts/
+│   └── process-example-data.R   # raw_data/ → data/
+├── data/                    # processed .rds files read by the vignettes
+├── images/                  # photos and static figures
+├── _freeze/                 # stored results of executed code (committed!)
+├── .github/workflows/
+│   └── publish.yml          # GitHub Action that publishes the site
+├── raw_data/                # large/private inputs (gitignored)
+├── sandbox/                 # scratch notebooks (gitignored, not rendered)
+├── _notes/                  # personal notes (gitignored)
+└── _site/                   # rendered website (gitignored, rebuilt by CI)</code></pre>
+<p>What gets committed, and why:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>Committed?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>*.qmd</code>, <code>_quarto.yml</code>, <code>*.css</code>, <code>*.scss</code>, <code>R/</code>, <code>scripts/</code></td>
+<td>Yes</td>
+<td>The source of the website</td>
+</tr>
+<tr class="even">
+<td><code>data/</code></td>
+<td>Yes</td>
+<td>Readers need it to reproduce figures. Keep files small.</td>
+</tr>
+<tr class="odd">
+<td><code>_freeze/</code></td>
+<td><strong>Yes</strong></td>
+<td>Stores code results so GitHub Actions does not need R</td>
+</tr>
+<tr class="even">
+<td><code>_site/</code></td>
+<td>No</td>
+<td>Rebuilt by GitHub Actions on every push</td>
+</tr>
+<tr class="odd">
+<td><code>raw_data/</code></td>
+<td>No</td>
+<td>Too large, or not yours to redistribute. Archive it on Zenodo, OSF or Dryad.</td>
+</tr>
+<tr class="even">
+<td><code>sandbox/</code>, <code>_notes/</code></td>
+<td>No</td>
+<td>Work in progress</td>
+</tr>
+<tr class="odd">
+<td><code>.quarto/</code></td>
+<td>No</td>
+<td>Quarto’s internal cache</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Files and folders whose name starts with <code>_</code> or <code>.</code> are never turned into pages. That is why notes go in <code>_notes/</code> and why <code>_quarto.yml</code> is a configuration file and not a page.</p>
+</div>
+</div>
+</section>
+<section id="the-_quarto.yml-file" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="the-_quarto.yml-file"><span class="header-section-number">5</span> The <code>_quarto.yml</code> file</h2>
+<p><code>_quarto.yml</code> sits at the root of the project and makes the folder a Quarto <strong>project</strong>. Every <code>.qmd</code> inherits its settings, and each page can override them in its own front matter. The sections below follow the file from top to bottom.</p>
+<section id="project" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="project"><span class="header-section-number">5.1</span> <code>project</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> website</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"my-paper"</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">render</span><span class="kw">:</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"*.qmd"</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"!sandbox/"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>type: website</code> adds a shared navbar, search, cross-page links and a sitemap.</li>
+<li><code>render</code> lists what becomes a page. <code>"*.qmd"</code> renders every <code>.qmd</code> at the root and below, and <code>"!sandbox/"</code> excludes a folder. Add more exclusions for sub-projects that have their own <code>_quarto.yml</code> (e.g., <code>"!supplement/"</code>, <code>"!presentations/"</code>).</li>
+<li><code>output-dir</code> (commented out) sets where the HTML goes. The default is <code>_site/</code>. See <a href="#alternative-commit-the-docs-folder">Alternative: commit the <code>docs/</code> folder</a>.</li>
+</ul>
+</section>
+<section id="execute" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="execute"><span class="header-section-number">5.2</span> <code>execute</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">freeze</span><span class="kw">:</span><span class="at"> auto</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">message</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>freeze: auto</code> re-runs a page’s code <strong>only when that page’s <code>.qmd</code> changes</strong>. Results are stored in <code>_freeze/</code>. This makes local renders fast and lets GitHub Actions publish without R (see <a href="#how-freeze-works">How freeze works</a>).</li>
+<li><code>warning: false</code> and <code>message: false</code> hide package startup messages and warnings in every chunk.</li>
+</ul>
+</section>
+<section id="website" class="level3" data-number="5.3">
+<h3 data-number="5.3" class="anchored" data-anchor-id="website"><span class="header-section-number">5.3</span> <code>website</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">website</span><span class="kw">:</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">site-url</span><span class="kw">:</span><span class="at"> </span><span class="st">"https://USER.github.io/REPO/"</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">announcement</span><span class="kw">:</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dismissable</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">position</span><span class="kw">:</span><span class="at"> above-navbar</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">content</span><span class="kw">:</span><span class="at"> </span><span class="st">"**Title of the paper**"</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">page-footer</span><span class="kw">:</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">left</span><span class="kw">:</span><span class="at"> </span><span class="st">"Short title · Supplementary code and data"</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">navbar</span><span class="kw">:</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">left</span><span class="kw">:</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> index.qmd</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">text</span><span class="kw">:</span><span class="at"> Start Here</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> example-analysis.qmd</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">text</span><span class="kw">:</span><span class="at"> Example Analysis</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">right</span><span class="kw">:</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> github</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/USER/REPO</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">aria-label</span><span class="kw">:</span><span class="at"> GitHub</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>announcement</code> is the coloured banner above the navbar that shows the paper title on every page. Its colours are set in <code>styles.css</code> under <em>Title banner</em>.</li>
+<li><code>navbar.title: false</code> hides the site title in the navbar, since the banner already shows it.</li>
+<li><code>left</code> holds the page links, in order. <code>href</code> points to the <code>.qmd</code>, never to the <code>.html</code>. <code>text</code> can contain HTML, e.g.&nbsp;<code>"Living below CT&lt;sub&gt;min&lt;/sub&gt;"</code>.</li>
+<li><code>right</code> holds icons. <code>icon</code> takes any <a href="https://icons.getbootstrap.com/">Bootstrap icon</a> name (<code>github</code>, <code>twitter</code>, <code>envelope</code>, <code>file-pdf</code>, …). Always add an <code>aria-label</code> for screen readers.</li>
+</ul>
+<p><strong>Adding a page</strong> takes two steps: create <code>my-step.qmd</code>, then add it to <code>navbar.left</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> my-step.qmd</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">text</span><span class="kw">:</span><span class="at"> </span><span class="st">"Step 2 short name"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>With many vignettes</strong>, group them in a dropdown menu:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">left</span><span class="kw">:</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> index.qmd</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">text</span><span class="kw">:</span><span class="at"> Start Here</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">text</span><span class="kw">:</span><span class="at"> Analyses</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">menu</span><span class="kw">:</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> step-1.qmd</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">text</span><span class="kw">:</span><span class="at"> </span><span class="st">"1 · Field surveys"</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> step-2.qmd</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">text</span><span class="kw">:</span><span class="at"> </span><span class="st">"2 · Biophysical models"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or replace the navbar links with a sidebar:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">website</span><span class="kw">:</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sidebar</span><span class="kw">:</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> docked</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">contents</span><span class="kw">:</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> index.qmd</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">section</span><span class="kw">:</span><span class="at"> </span><span class="st">"Analyses"</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">contents</span><span class="kw">:</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="kw">-</span><span class="at"> step-1.qmd</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="kw">-</span><span class="at"> step-2.qmd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="format" class="level3" data-number="5.4">
+<h3 data-number="5.4" class="anchored" data-anchor-id="format"><span class="header-section-number">5.4</span> <code>format</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> cosmo</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> theme.scss</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">css</span><span class="kw">:</span><span class="at"> styles.css</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">lightbox</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">smooth-scroll</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">fig-cap-location</span><span class="kw">:</span><span class="at"> bottom</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>theme</code> is a list applied in order: first a <a href="https://quarto.org/docs/output-formats/html-themes.html">Bootswatch theme</a> (<code>cosmo</code>), then your Bootstrap variables (<code>theme.scss</code>).</li>
+<li><code>css</code> is applied last and holds the component rules.</li>
+<li><code>toc: true</code> adds the “On this page” table of contents on the right, built from <code>##</code> and <code>###</code> headings.</li>
+<li><code>lightbox: true</code> lets readers click a figure to enlarge it.</li>
+</ul>
+</section>
+<section id="knitr" class="level3" data-number="5.5">
+<h3 data-number="5.5" class="anchored" data-anchor-id="knitr"><span class="header-section-number">5.5</span> <code>knitr</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">knitr</span><span class="kw">:</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">opts_chunk</span><span class="kw">:</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dev</span><span class="kw">:</span><span class="at"> png</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dpi</span><span class="kw">:</span><span class="at"> </span><span class="dv">350</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">fig.width</span><span class="kw">:</span><span class="at"> </span><span class="dv">6</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">fig.height</span><span class="kw">:</span><span class="at"> </span><span class="dv">4</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">fig.align</span><span class="kw">:</span><span class="at"> center</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">out.width</span><span class="kw">:</span><span class="at"> </span><span class="st">"70%"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>These are default options for every R chunk. All figures share <strong>one scale</strong>: a 6-inch-wide figure fills 70% of the text column, so an 8.5-inch figure at <code>out.width: 100%</code> has text of exactly the same size. Keep <code>fig.width</code> / <code>out.width</code> in that ratio when you override them, and axis labels will look identical across the site.</p>
+</section>
+</section>
+<section id="writing-a-.qmd-vignette" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="writing-a-.qmd-vignette"><span class="header-section-number">6</span> Writing a <code>.qmd</code> vignette</h2>
+<p>A <code>.qmd</code> file has three ingredients: <strong>YAML front matter</strong>, <strong>Markdown text</strong>, and <strong>code chunks</strong>.</p>
+<section id="front-matter" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="front-matter"><span class="header-section-number">6.1</span> Front matter</h3>
+<p>Each page starts with a YAML block between <code>---</code> lines. Options here override <code>_quarto.yml</code> for this page only:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Green anoles retreat to the leaf litter to avoid extreme cold"</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-fold</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">          # code collapsed under a "Show code" pill</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-tools</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">         # adds a &lt;/&gt; Code menu to show/hide all code</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-summary</span><span class="kw">:</span><span class="at"> </span><span class="st">"Show code"</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Other useful page options: <code>toc: false</code> (as on the Start Here page), <code>number-sections: true</code> (as on this page), <code>subtitle:</code>, and <code>bibliography: refs.bib</code>.</p>
+</section>
+<section id="markdown-basics" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="markdown-basics"><span class="header-section-number">6.2</span> Markdown basics</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Section heading          &lt;- appears in the table of contents</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">### Subsection</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>Plain text, *italic*, **bold**, <span class="in">`inline code`</span>.</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>Subscripts and superscripts: CT~min~, m^2^ (or CT<span class="dt">&lt;</span><span class="kw">sub</span><span class="dt">&gt;</span>min<span class="dt">&lt;/</span><span class="kw">sub</span><span class="dt">&gt;</span> in HTML).</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Bullet list</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Numbered list</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Link to another page</span><span class="co">](example-analysis.qmd)</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Link to a section</span><span class="co">](example-analysis.qmd#data)</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">External link</span><span class="co">](https://quarto.org)</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="al">![Caption of a static image](images/photo.jpg)</span>{fig-align="center" width="60%"}</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>Inline math $A = \pi r^2$ and display math:</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>T_b = T_a + \frac{Q_{abs} - \epsilon \sigma T^4}{h}</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>A footnote.^<span class="co">[</span><span class="ot">The footnote text.</span><span class="co">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <code>##</code> for the main sections of a vignette: the page title is the only level-1 heading. Leave a blank line before and after headings, lists and fenced divs.</p>
+</section>
+<section id="code-chunks" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="code-chunks"><span class="header-section-number">6.3</span> Code chunks</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: plot-survey-data</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Process survey data and plot it through time"</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 7</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">#| out-width: 66%</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>survey <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/survey.rds"</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(survey, <span class="fu">aes</span>(date, count)) <span class="sc">+</span> <span class="fu">geom_point</span>()</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Options go at the top of the chunk in <code>#|</code> comments. The ones used most in these projects:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>label</code></td>
+<td>Unique name. Required for cross-references (<code>fig-…</code>, <code>tbl-…</code>) and useful for debugging.</td>
+</tr>
+<tr class="even">
+<td><code>code-summary</code></td>
+<td>Text on the fold pill. Describe what the chunk does.</td>
+</tr>
+<tr class="odd">
+<td><code>eval: false</code></td>
+<td>Show the code but do not run it (slow steps, raw data).</td>
+</tr>
+<tr class="even">
+<td><code>echo: false</code></td>
+<td>Run the code but hide it.</td>
+</tr>
+<tr class="odd">
+<td><code>include: false</code></td>
+<td>Run the code but show neither code nor output.</td>
+</tr>
+<tr class="even">
+<td><code>fig-cap</code>, <code>fig-width</code>, <code>fig-height</code>, <code>out-width</code>, <code>fig-align</code></td>
+<td>Figure caption and size</td>
+</tr>
+<tr class="odd">
+<td><code>tbl-cap</code></td>
+<td>Table caption</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-setup-chunk" class="level3" data-number="6.4">
+<h3 data-number="6.4" class="anchored" data-anchor-id="the-setup-chunk"><span class="header-section-number">6.4</span> The setup chunk</h3>
+<p>Every vignette starts with one chunk that loads packages, sources shared helpers and sets options:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: r-setup</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "R setup"</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># packages</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="co"># scripts</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/plot-theme.R"</span>)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="fu">set_plot_theme</span>()</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="co"># options</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">dplyr.summarise.inform =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">knitr.table.html.attr =</span> <span class="st">"quarto-disable-processing=true"</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Code runs with the <strong>project root</strong> as the working directory, so paths are always written from the root: <code>readRDS("data/x.rds")</code>, <code>source("R/helpers.R")</code>.</p>
+</section>
+<section id="slow-steps-eval-false-save-read-back" class="level3" data-number="6.5">
+<h3 data-number="6.5" class="anchored" data-anchor-id="slow-steps-eval-false-save-read-back"><span class="header-section-number">6.5</span> Slow steps: <code>eval: false</code> + save + read back</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: run-simulations</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Run simulations (not evaluated; output saved to data/)"</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>sims <span class="ot">&lt;-</span> <span class="fu">run_simulations</span>(<span class="at">n =</span> <span class="fl">1e6</span>)          <span class="co"># takes 6 hours</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(sims, <span class="st">"data/simulations.rds"</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: load-simulations</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Load simulation results"</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>sims <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/simulations.rds"</span>)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Readers see exactly what was run, and the page renders in seconds. To update the results, run the first chunk interactively in your editor and re-render.</p>
+</section>
+<section id="inline-r" class="level3" data-number="6.6">
+<h3 data-number="6.6" class="anchored" data-anchor-id="inline-r"><span class="header-section-number">6.6</span> Inline R</h3>
+<p>To put a computed value in the text, write <code>`{r} expression`</code> inline, as in “We conducted <code>`{r} nrow(surveys)`</code> surveys”. The number then updates when the data change. Keep inline expressions short: compute anything complex in a chunk first.</p>
+</section>
+<section id="figures-and-cross-references" class="level3" data-number="6.7">
+<h3 data-number="6.7" class="anchored" data-anchor-id="figures-and-cross-references"><span class="header-section-number">6.7</span> Figures and cross-references</h3>
+<p>Give a figure chunk a label starting with <code>fig-</code> and a caption, then refer to it with <code>@</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-petal-area</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "**Petal area differs among species.** Points are individual flowers."</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(...)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>Petal area increases from *setosa* to *virginica* (@fig-petal-area).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Quarto numbers figures automatically (“Figure 1”) and turns <code>@fig-petal-area</code> into a link. Tables work the same way with <code>tbl-</code> and <code>tbl-cap</code>. Cross-references only work <strong>within a page</strong>. Refer to the manuscript’s own numbering in prose, e.g.&nbsp;“(Fig. S6 in the manuscript)”.</p>
+</section>
+<section id="tables" class="level3" data-number="6.8">
+<h3 data-number="6.8" class="anchored" data-anchor-id="tables"><span class="header-section-number">6.8</span> Tables</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>results <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>), <span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The setup chunk’s <code>knitr.table.html.attr = "quarto-disable-processing=true"</code> stops Quarto from restyling <code>kableExtra</code> tables, so they look the way <code>kable_styling()</code> makes them.</p>
+</section>
+<section id="layout-tools" class="level3" data-number="6.9">
+<h3 data-number="6.9" class="anchored" data-anchor-id="layout-tools"><span class="header-section-number">6.9</span> Layout tools</h3>
+<p>Each of these is a <strong>fenced div</strong>: <code>:::</code> plus one or more classes. The rendered versions are shown in <a href="#live-demo">Live demo</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">## Optional title</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>Callouts: note, tip, warning, important, caution. Add collapse="true" to fold.</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>::: {.panel-tabset}</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Canopy</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>Content of the first tab.</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Leaf litter</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>Content of the second tab.</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>:::: {.columns}</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>::: {.column width="49%"}</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>Left column</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>::: {.column width="49%"}</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>Right column</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>::::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For anything Markdown cannot express (e.g., the photo carousel in the green anole project), include raw HTML:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;div class="carousel slide" data-bs-ride="carousel"&gt; ... &lt;/div&gt;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="classes-connect-markdown-to-css" class="level3" data-number="6.10">
+<h3 data-number="6.10" class="anchored" data-anchor-id="classes-connect-markdown-to-css"><span class="header-section-number">6.10</span> Classes connect Markdown to CSS</h3>
+<p>Fenced divs (<code>::: {.name}</code>) and spans (<code>[text]{.name}</code>) add a CSS class to the HTML, and <code>styles.css</code> styles that class. This is how the Start Here page builds its cards:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>::: {.vignette-cards}</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>::: {.vignette-card}</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Step 1</span><span class="co">]</span>{.vignette-step}</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>[<span class="co">[</span><span class="ot">Title of the vignette</span><span class="co">](step-1.qmd)</span>]{.vignette-title}</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">What it does and which figures it reproduces (Fig. 2; Table S1).</span><span class="co">]</span>{.vignette-desc}</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The same idea gives coloured inline labels that match the figures: <code>[setosa]{.chip .group-a}</code> renders as <span class="chip group-a">setosa</span>.</p>
+</section>
+</section>
+<section id="styling-and-customization" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="styling-and-customization"><span class="header-section-number">7</span> Styling and customization</h2>
+<section id="three-layers" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="three-layers"><span class="header-section-number">7.1</span> Three layers</h3>
+<p>The site’s look comes from three layers, each applied on top of the previous one:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>File</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Bootswatch theme</td>
+<td><code>theme: cosmo</code> in <code>_quarto.yml</code></td>
+<td>The starting point. Try <code>flatly</code>, <code>litera</code>, <code>lumen</code>, <code>minty</code>, <code>sandstone</code>, <code>simplex</code>, <code>zephyr</code>.</td>
+</tr>
+<tr class="even">
+<td>2. Bootstrap variables</td>
+<td><code>theme.scss</code></td>
+<td>Global decisions: colors, fonts, font size, line height, borders</td>
+</tr>
+<tr class="odd">
+<td>3. CSS rules</td>
+<td><code>styles.css</code></td>
+<td>Specific components: banner, navbar, headings, code pills, cards, tables</td>
+</tr>
+</tbody>
+</table>
+<p>Change the lowest layer that does the job. A colour or font change belongs in <code>theme.scss</code>. A change to how one element looks belongs in <code>styles.css</code>.</p>
+</section>
+<section id="re-brand-in-five-minutes" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="re-brand-in-five-minutes"><span class="header-section-number">7.2</span> Re-brand in five minutes</h3>
+<ol type="1">
+<li><p><strong><code>styles.css</code>:</strong> edit the palette at the top. Every component reads these variables:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode css code-with-copy"><code class="sourceCode css"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="in">:root</span> {</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--site-accent</span><span class="ch">:</span> <span class="cn">#1f6f78</span><span class="op">;</span>   <span class="co">/* links, active states, pills */</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--site-deep</span><span class="ch">:</span>   <span class="cn">#1c2a33</span><span class="op">;</span>   <span class="co">/* headings, banner start      */</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="va">--site-light</span><span class="ch">:</span>  <span class="cn">#6fb3b8</span><span class="op">;</span>   <span class="co">/* gradient end                */</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="va">--site-tint</span><span class="ch">:</span>   <span class="cn">#f3f8f8</span><span class="op">;</span>   <span class="co">/* panel backgrounds           */</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="va">--site-border</span><span class="ch">:</span> <span class="fu">rgba(</span><span class="dv">31</span><span class="op">,</span> <span class="dv">111</span><span class="op">,</span> <span class="dv">120</span><span class="op">,</span> <span class="dv">0.16</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  <span class="va">--site-muted</span><span class="ch">:</span>  <span class="cn">#66717a</span><span class="op">;</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong><code>theme.scss</code>:</strong> set <code>$primary</code>, <code>$link-color</code> and <code>$navbar-hl</code> to the same accent.</p></li>
+<li><p><strong><code>R/plot-theme.R</code>:</strong> set <code>accent_color</code> (used for facet strips) and <code>group_colors</code>.</p></li>
+<li><p><strong>Fonts:</strong> change the Google Fonts <code>@import</code> on the first line of <code>styles.css</code> (it must stay first), then the font names in <code>--site-font</code> and <code>$font-family-*</code>. Browse fonts at <a href="https://fonts.google.com" class="uri">https://fonts.google.com</a>.</p></li>
+<li><p>Run <code>quarto preview</code> and check every page.</p></li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pick colours from your study system, as in the earlier projects (the green of a green anole, canopy-to-desert gradients). Check contrast between text and background at <a href="https://webaim.org/resources/contrastchecker/" class="uri">https://webaim.org/resources/contrastchecker/</a>.</p>
+</div>
+</div>
+</section>
+<section id="what-each-section-of-styles.css-does" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="what-each-section-of-styles.css-does"><span class="header-section-number">7.3</span> What each section of <code>styles.css</code> does</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Styles</th>
+<th>To remove</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Typography</td>
+<td>Fonts, page title gradient rule, <code>##</code> hairline</td>
+<td>Delete the <code>h1.title::after</code> / <code>h2::after</code> blocks</td>
+</tr>
+<tr class="even">
+<td>Title banner</td>
+<td>Gradient <code>announcement</code> bar</td>
+<td>Delete <code>announcement</code> from <code>_quarto.yml</code></td>
+</tr>
+<tr class="odd">
+<td>Navbar</td>
+<td>Blurred background, centred links, gradient underline on current page</td>
+<td>Delete the section</td>
+</tr>
+<tr class="even">
+<td>Table of contents</td>
+<td>Small-caps title, accent on active entry</td>
+<td>Delete the section</td>
+</tr>
+<tr class="odd">
+<td>Links in the text</td>
+<td>Soft underline</td>
+<td>Delete the section</td>
+</tr>
+<tr class="even">
+<td>Code</td>
+<td>Rounded blocks, pill-shaped fold toggles</td>
+<td>Delete the section</td>
+</tr>
+<tr class="odd">
+<td>Figures / Tables</td>
+<td>Caption style, scrolling wide tables, table header rule</td>
+<td>Delete the section</td>
+</tr>
+<tr class="even">
+<td>Inline color chips</td>
+<td><code>[text]{.chip .group-a}</code></td>
+<td>Delete the section</td>
+</tr>
+<tr class="odd">
+<td>Landing page</td>
+<td><code>.hero-img</code>, <code>.vignette-cards</code>, <code>.data-panel</code></td>
+<td>Delete the section (and the divs in <code>index.qmd</code>)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="finding-the-selector-to-change" class="level3" data-number="7.4">
+<h3 data-number="7.4" class="anchored" data-anchor-id="finding-the-selector-to-change"><span class="header-section-number">7.4</span> Finding the selector to change</h3>
+<p>To restyle something not listed above:</p>
+<ol type="1">
+<li>Run <code>quarto preview</code> and open the page in your browser.</li>
+<li>Right-click the element → <strong>Inspect</strong>.</li>
+<li>The developer tools show its classes and the CSS rules that apply. Edit values live in the <em>Styles</em> panel until it looks right.</li>
+<li>Copy the selector and the new values into <code>styles.css</code>.</li>
+</ol>
+</section>
+<section id="other-customizations" class="level3" data-number="7.5">
+<h3 data-number="7.5" class="anchored" data-anchor-id="other-customizations"><span class="header-section-number">7.5</span> Other customizations</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">website</span><span class="kw">:</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">favicon</span><span class="kw">:</span><span class="at"> images/favicon.png</span><span class="co">         # icon in the browser tab</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">navbar</span><span class="kw">:</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">logo</span><span class="kw">:</span><span class="at"> images/logo.png</span><span class="co">             # logo at the left of the navbar</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">page-footer</span><span class="kw">:</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">center</span><span class="kw">:</span><span class="at"> </span><span class="st">"© 2026 Your Name · CC BY 4.0"</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span><span class="co">                            # light/dark toggle in the navbar</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">light</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">cosmo</span><span class="kw">,</span><span class="at"> theme.scss</span><span class="kw">]</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dark</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">darkly</span><span class="kw">,</span><span class="at"> theme-dark.scss</span><span class="kw">]</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-copy</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">                   # copy button on code blocks</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">anchor-sections</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">             # link icon next to headings</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="render-and-preview" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="render-and-preview"><span class="header-section-number">8</span> Render and preview</h2>
+<p>All commands are run from the project root in a terminal. RStudio, Positron and VS Code have buttons that run the same commands.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>quarto preview</code></td>
+<td>Renders the site, opens it in a browser, and <strong>re-renders the page you save</strong> with live reload</td>
+<td>Writing and styling</td>
+</tr>
+<tr class="even">
+<td><code>quarto render</code></td>
+<td>Renders the whole site into <code>_site/</code></td>
+<td>Before committing</td>
+</tr>
+<tr class="odd">
+<td><code>quarto render example-analysis.qmd</code></td>
+<td>Renders one page</td>
+<td>Testing a single vignette</td>
+</tr>
+</tbody>
+</table>
+<p>Stop <code>quarto preview</code> with <code>Ctrl + C</code>.</p>
+<section id="how-freeze-works" class="level3" data-number="8.1">
+<h3 data-number="8.1" class="anchored" data-anchor-id="how-freeze-works"><span class="header-section-number">8.1</span> How freeze works</h3>
+<p>With <code>freeze: auto</code>:</p>
+<ol type="1">
+<li>The first time a page renders, its code runs, and the results are stored in <code>_freeze/&lt;page&gt;/</code>.</li>
+<li>Later renders <strong>reuse those results</strong> unless that page’s <code>.qmd</code> has changed since.</li>
+<li>GitHub Actions does the same thing. It finds the results in <code>_freeze/</code> and never runs R, so it needs neither R, packages nor <code>data/</code>.</li>
+</ol>
+<p>Consequences:</p>
+<ul>
+<li><p><strong>Commit <code>_freeze/</code> together with the <code>.qmd</code> it belongs to.</strong> If you push a changed <code>.qmd</code> without re-rendering it, the CI build tries to run R and fails.</p></li>
+<li><p>Freeze tracks the <code>.qmd</code> only, <strong>not</strong> the data or <code>R/</code> helpers. After changing <code>data/</code> or <code>R/</code>, force a re-run of the affected page:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render example-analysis.qmd    <span class="co"># an explicit single-page render always re-executes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>To re-run everything: delete <code>_freeze/</code> and run <code>quarto render</code>.</p></li>
+</ul>
+</section>
+<section id="common-problems" class="level3" data-number="8.2">
+<h3 data-number="8.2" class="anchored" data-anchor-id="common-problems"><span class="header-section-number">8.2</span> Common problems</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>there is no package called 'x'</code></td>
+<td><code>install.packages("x")</code> in R</td>
+</tr>
+<tr class="even">
+<td><code>cannot open file 'data/x.rds'</code></td>
+<td>Paths are relative to the project root; check spelling and that the file exists</td>
+</tr>
+<tr class="odd">
+<td>A figure didn’t update after changing data</td>
+<td>Freeze reused old results; <code>quarto render page.qmd</code></td>
+</tr>
+<tr class="even">
+<td>A page is missing from the site</td>
+<td>Check <code>project.render</code>; files starting with <code>_</code> and the <code>sandbox/</code> folder are excluded</td>
+</tr>
+<tr class="odd">
+<td>A page doesn’t appear in the navbar</td>
+<td>Add it to <code>website.navbar.left</code></td>
+</tr>
+<tr class="even">
+<td>A style change doesn’t show</td>
+<td>Hard-refresh the browser (<code>Ctrl + Shift + R</code>); check the CSS selector in DevTools</td>
+</tr>
+<tr class="odd">
+<td>A cross-reference shows <code>?@fig-x</code></td>
+<td>The label must start with <code>fig-</code> and the chunk must have a <code>fig-cap</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="publish-with-github-actions" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="publish-with-github-actions"><span class="header-section-number">9</span> Publish with GitHub Actions</h2>
+<p>GitHub Actions publishes the site every time you push. The workflow renders it from <code>_freeze/</code> and pushes the HTML to a branch called <code>gh-pages</code>, which GitHub Pages serves at <code>https://USER.github.io/REPO/</code>.</p>
+<section id="the-workflow-file" class="level3" data-number="9.1">
+<h3 data-number="9.1" class="anchored" data-anchor-id="the-workflow-file"><span class="header-section-number">9.1</span> The workflow file</h3>
+<p><code>.github/workflows/publish.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Quarto Publish</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">workflow_dispatch</span><span class="kw">:</span><span class="co">        # adds a "Run workflow" button in the Actions tab</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span><span class="at"> main</span><span class="co">          # run on every push to main</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="fu">permissions</span><span class="kw">:</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> write</span><span class="co">           # allow the workflow to push to gh-pages</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">build-deploy</span><span class="kw">:</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span><span class="co">  # a fresh Linux machine provided by GitHub</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Check out repository</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v7</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Set up Quarto</span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> quarto-dev/quarto-actions/setup@v2</span></span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Render and publish to gh-pages</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> quarto-dev/quarto-actions/publish@v2</span></span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">target</span><span class="kw">:</span><span class="at"> gh-pages</span></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">env</span><span class="kw">:</span></span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">GITHUB_TOKEN</span><span class="kw">:</span><span class="at"> ${{ secrets.GITHUB_TOKEN }}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>There is no step that installs R. With <code>freeze: auto</code> and <code>_freeze/</code> committed, R is not needed.</p>
+</section>
+<section id="one-time-setup" class="level3" data-number="9.2">
+<h3 data-number="9.2" class="anchored" data-anchor-id="one-time-setup"><span class="header-section-number">9.2</span> One-time setup</h3>
+<p>Do this once per new repository:</p>
+<ol type="1">
+<li><p><strong>Render and commit everything:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Initial site"</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong>Create the <code>gh-pages</code> branch</strong> by publishing once from your computer:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> publish gh-pages</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Answer <code>Y</code> to the prompt. This creates the <code>gh-pages</code> branch and a <code>_publish.yml</code> file. Commit <code>_publish.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add _publish.yml</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add publish config"</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong>Point GitHub Pages at the branch.</strong> On GitHub, open <strong>Settings → Pages</strong>. Under <em>Build and deployment</em>, set <em>Source</em> to <strong>Deploy from a branch</strong>, then set <em>Branch</em> to <strong><code>gh-pages</code></strong> and the folder to <strong><code>/ (root)</code></strong>, and click <strong>Save</strong>.</p></li>
+<li><p><strong>Check workflow permissions.</strong> Under <strong>Settings → Actions → General → Workflow permissions</strong>, choose <strong>Read and write permissions</strong>. The <code>permissions:</code> block in the workflow usually covers this, but some organisations restrict it.</p></li>
+<li><p><strong>Watch it run.</strong> Open the <strong>Actions</strong> tab. The <em>Quarto Publish</em> workflow should turn green in about a minute, and the site will be live at <code>https://USER.github.io/REPO/</code>.</p></li>
+<li><p><strong>Add the link to the repository page.</strong> On the repository’s main page, click the ⚙ next to <em>About</em> and tick <strong>Use your GitHub Pages website</strong>.</p></li>
+</ol>
+</section>
+<section id="day-to-day-workflow" class="level3" data-number="9.3">
+<h3 data-number="9.3" class="anchored" data-anchor-id="day-to-day-workflow"><span class="header-section-number">9.3</span> Day-to-day workflow</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. edit .qmd files, preview as you go</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. render what you changed (updates _freeze/)</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. commit source AND _freeze/, then push</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add leaf litter vignette"</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. the Action publishes; check the Actions tab</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="troubleshooting-the-action" class="level3" data-number="9.4">
+<h3 data-number="9.4" class="anchored" data-anchor-id="troubleshooting-the-action"><span class="header-section-number">9.4</span> Troubleshooting the Action</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Error in the Actions log</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>R installation not found</code> / <code>there is no package called ...</code></td>
+<td>A changed <code>.qmd</code> was pushed without its <code>_freeze/</code>. Run <code>quarto render</code> locally, commit <code>_freeze/</code>, and push.</td>
+</tr>
+<tr class="even">
+<td><code>Permission ... denied to github-actions[bot]</code> (403)</td>
+<td>Set workflow permissions to <em>Read and write</em> (step 4 above).</td>
+</tr>
+<tr class="odd">
+<td><code>gh-pages branch not found</code></td>
+<td>Run <code>quarto publish gh-pages</code> locally once (step 2 above).</td>
+</tr>
+<tr class="even">
+<td>The site shows a 404</td>
+<td>Wait a few minutes after the first deploy; check <strong>Settings → Pages</strong> points at <code>gh-pages</code>.</td>
+</tr>
+<tr class="odd">
+<td>The site has no styling / broken links</td>
+<td>Check <code>site-url</code> in <code>_quarto.yml</code> matches the Pages URL.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alternative-commit-the-docs-folder" class="level3" data-number="9.5">
+<h3 data-number="9.5" class="anchored" data-anchor-id="alternative-commit-the-docs-folder"><span class="header-section-number">9.5</span> Alternative: commit the <code>docs/</code> folder</h3>
+<p>This is the simpler method used in earlier projects. There is no Action: you render locally, and the HTML itself is committed.</p>
+<ol type="1">
+<li>In <code>_quarto.yml</code>, uncomment <code>output-dir: docs</code>.</li>
+<li>Run <code>quarto render</code>, then commit and push <code>docs/</code>.</li>
+<li><strong>Settings → Pages</strong>: <em>Deploy from a branch</em>, branch <code>main</code>, folder <strong><code>/docs</code></strong>.</li>
+<li>Delete <code>.github/workflows/publish.yml</code>.</li>
+</ol>
+<p>The drawback is that every render adds many changed HTML files to your commits.</p>
+</section>
+<section id="alternative-run-the-code-on-github" class="level3" data-number="9.6">
+<h3 data-number="9.6" class="anchored" data-anchor-id="alternative-run-the-code-on-github"><span class="header-section-number">9.6</span> Alternative: run the code on GitHub</h3>
+<p>If you want CI to re-execute every page, which checks that the code runs on a clean machine, add R and the packages to the workflow before the publish step, and use <a href="https://rstudio.github.io/renv/"><code>renv</code></a> to record package versions:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> r-lib/actions/setup-r@v2</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> r-lib/actions/setup-renv@v2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This requires all data the pages read to be in the repository, and builds become much slower. For most papers, freeze is the better choice.</p>
+</section>
+</section>
+<section id="git-essentials" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="git-essentials"><span class="header-section-number">10</span> Git essentials</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status                 <span class="co"># what changed?</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add file.qmd           <span class="co"># stage a file (git add . stages everything)</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"message"</span>    <span class="co"># save a snapshot</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                   <span class="co"># send it to GitHub (triggers the Action)</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull                   <span class="co"># get changes made elsewhere (e.g., by a co-author)</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span>          <span class="co"># history</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong>Commit often, with messages that say what changed</strong> (“finished survival vignette”, “update figure 2 colours”).</li>
+<li><strong>Use a branch for big changes.</strong> Run <code>git switch -c new-analysis</code>, work there, then open a pull request or merge into <code>main</code>. The site only publishes from <code>main</code>.</li>
+<li><strong>Keep large files out.</strong> GitHub rejects files over 100 MB and warns above 50 MB. Add large outputs to <code>.gitignore</code> (the lizard project ignores e.g.&nbsp;<code>/data/lizard_ranges.rds</code>) and mention in the datasets panel that they are <em>not tracked in the repository</em>.</li>
+<li><strong>Never commit secrets</strong> (API keys, passwords) or data you are not allowed to share.</li>
+</ul>
+</section>
+<section id="adapting-the-template-for-a-new-paper" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="adapting-the-template-for-a-new-paper"><span class="header-section-number">11</span> Adapting the template for a new paper</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">Create the repository from the template and clone it (<a href="#get-your-own-copy">Get your own copy</a>).</label></li>
+<li><label><input type="checkbox">Fill in <code>_quarto.yml</code>: title, banner, footer, <code>site-url</code>, GitHub link.</label></li>
+<li><label><input type="checkbox">Set the palette in <code>styles.css</code>, <code>theme.scss</code> and <code>R/plot-theme.R</code>.</label></li>
+<li><label><input type="checkbox">Put raw data in <code>raw_data/</code>, write processing scripts in <code>scripts/</code>, and save the outputs to <code>data/</code>.</label></li>
+<li><label><input type="checkbox">Rename <code>example-analysis.qmd</code> to your first vignette (e.g., <code>leaf-litter-retreat.qmd</code>), and add one <code>.qmd</code> per Results section.</label></li>
+<li><label><input type="checkbox">Update the navbar entries in <code>_quarto.yml</code>.</label></li>
+<li><label><input type="checkbox">Rewrite <code>index.qmd</code>: the overview, one card per vignette, and one line per dataset.</label></li>
+<li><label><input type="checkbox">Remove <code>tutorial.qmd</code> from the navbar and the Start Here cards (or delete it).</label></li>
+<li><label><input type="checkbox">Update <code>README.md</code>.</label></li>
+<li><label><input type="checkbox">Run <code>quarto render</code>, commit, and push. Then do the <a href="#one-time-setup">one-time setup</a>.</label></li>
+<li><label><input type="checkbox">At submission, archive a release on Zenodo (GitHub integration) to get a DOI, and cite it in the Data Availability statement.</label></li>
+</ul>
+</section>
+<section id="going-further" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="going-further"><span class="header-section-number">12</span> Going further</h2>
+<ul>
+<li><strong>A separate supplement.</strong> For a journal-formatted SI document, create <code>supplement/</code> with its own <code>_quarto.yml</code> (e.g., <code>format: docx</code> or <code>pdf</code>), exclude it from the website with <code>"!supplement/"</code>, and render it on its own (<code>quarto render supplement/</code>). The green anole project does this.</li>
+<li><strong>Slides.</strong> In the same way, put talks in <code>presentations/&lt;name&gt;/</code> with their own <code>_quarto.yml</code> and <code>format: revealjs</code>, and exclude <code>"!presentations/"</code>. The lizard biogeography project does this.</li>
+<li><strong>Reproducible packages.</strong> <code>renv::init()</code> records the exact package versions in <code>renv.lock</code>, and <code>renv::restore()</code> reinstalls them on another machine.</li>
+<li><strong>Citations.</strong> Add <code>bibliography: references.bib</code> to the front matter and cite with <code>[@smith2020]</code>.</li>
+<li><strong>Reference:</strong> the Quarto guides for <a href="https://quarto.org/docs/websites/">websites</a>, <a href="https://quarto.org/docs/reference/formats/html.html">HTML options</a>, <a href="https://quarto.org/docs/reference/cells/cells-knitr.html">code cells</a>, <a href="https://quarto.org/docs/authoring/cross-references.html">cross-references</a> and <a href="https://quarto.org/docs/publishing/github-pages.html">GitHub Pages</a>.</li>
+</ul>
+</section>
+<section id="live-demo" class="level2" data-number="13">
+<h2 data-number="13" class="anchored" data-anchor-id="live-demo"><span class="header-section-number">13</span> Live demo</h2>
+<p>These are the layout tools from <a href="#layout-tools">Writing a <code>.qmd</code> vignette</a>, rendered.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A note callout
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use callouts for asides: assumptions, caveats, links to the manuscript.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>A collapsed warning (click to open)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Collapsed callouts keep long details out of the way.</p>
+</div>
+</div>
+</div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Canopy</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Leaf litter</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Tabsets show alternatives side by side, e.g.&nbsp;the same plot for two microhabitats.</p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>The second tab.</p>
+</div>
+</div>
+</div>
+<div class="columns">
+<div class="column" style="width:49%;">
+<p><strong>Left column.</strong> Columns are handy for paired photos or a figure next to its explanation.</p>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<p><strong>Right column.</strong> The 2% empty column acts as a gutter.</p>
+</div>
+</div>
+<p>Inline chips: <span class="chip group-a">setosa</span>, <span class="chip group-b">versicolor</span>, <span class="chip group-c">virginica</span>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/USER\.github\.io\/REPO\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>[Short paper title] · Supplementary code and data</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

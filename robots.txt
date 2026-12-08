@@ -1,0 +1,1 @@
+Sitemap: https://USER.github.io/REPO/sitemap.xml
